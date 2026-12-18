@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "arm": "baseline",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1426",
+    "correct_runs": 2,
+    "total_runs": 8,
+    "questions_majority_correct": 2
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 976191900.0,
+      "sql": "SELECT count(*), sum(c.approved_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING (encounter_id) WHERE c.status='approved' AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs <= '2083-03-32'",
+      "correct": false,
+      "seconds": 17.7,
+      "exit": 0,
+      "text": "आर्थिक वर्ष २०८२/८३ (२०८२-०४-०१ देखि २०८३-०३-३२ सम्म) मा भएका उपचारका स्वीकृत (`approved`) दाबी ८२२ वटा छन्। तिनको स्वीकृत रकम जम्मा रु. ९७,६१,९१,९००.०० हो।\n\nमैले दाबीलाई उपचारसँग `encounter_id` बाट जोडेँ। आर्थिक वर्ष छुट्याउन `encounter_date_bs` प्रयोग गरेँ। सबै मिति एउटै ढाँचामा छन्, र कुनै उपचारमा एकभन्दा बढी दाबी छैन।\n\nANSWER: {\"answer\": 976191900.00, \"sql\": \"SELECT count(*), sum(c.approved_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING (encounter_id) WHERE c.status='approved' AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs <= '2083-03-32'\"}",
+      "turns": 7,
+      "cost_usd": 0.0501056,
+      "is_error": false,
+      "input_tokens": 36191,
+      "output_tokens": 1228
+    },
+    {
+      "id": "q2",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R7",
+        "R9",
+        "test"
+      ],
+      "gold": 208,
+      "answer": 202.0,
+      "sql": "SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01' AND e.visit_type <> 'AMBULANCE' AND date_diff('day',c.evaluated_date,c.paid_date) > 15",
+      "correct": false,
+      "seconds": 23.2,
+      "exit": 0,
+      "text": "FY २०८२/८३ (BS 2082-04-01 देखि 2083-03-31) का उपचार दाबीमध्य २०२ को भुक्तानी ढिलो भयो।\n\n- **ढिलो भनेको:** मूल्याङ्कन (`evaluated_date`) पछि १५ दिनभन्दा बढीमा भुक्तानी भएको। डेटामा १५ दिनसम्म नियमित वितरण छ, त्यसपछि एकैचोटि घटेर १६ देखि ४५ दिनसम्म फैलिन्छ। १५ दिनको सीमा यही अन्तरबाट अनुमान गरेको हुँ। तपाईंको नियममा फरक सीमा छ भने भन्नुहोस्।\n- **उपचार भनेको:** OPD, IPD र EMERGENCY। एम्बुलेन्स उपचार होइन भनी छुट्याएको छु। एम्बुलेन्सका ६ ढिला दाबी जोड्दा कुल २०८ हुन्छ।\n- **विवरण:** OPD १२९, EMERGENCY ३९, IPD ३४।\n- **नगणिएका:** भुक्तानी मिति नभएका (pending र rejected) दाबी।\n- **FY तोक्ने आधार:** दाबीको होइन, उपचारको मिति (`encounter_date_bs`)।\n\nANSWER: {\"answer\": 202, \"sql\": \"SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01' AND e.visit_type <> 'AMBULANCE' AND date_diff('day',c.evaluated_date,c.paid_date) > 15\"}",
+      "turns": 7,
+      "cost_usd": 0.05282350000000001,
+      "is_error": false,
+      "input_tokens": 47171,
+      "output_tokens": 1897
+    },
+    {
+      "id": "q3",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R5",
+        "test"
+      ],
+      "gold": 91,
+      "answer": 91.0,
+      "sql": "SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE e.entry_route='direct' AND NOT e.is_emergency AND c.status='approved'",
+      "correct": true,
+      "seconds": 16.3,
+      "exit": 0,
+      "text": "प्रेषण (referral) नियम उल्लङ्घन = `entry_route = 'direct'` र आकस्मिक (emergency) होइन। यस्ता दाबीमध्ये **91** स्वीकृत (approved) भए।\n\nमैले आकस्मिक उपचारलाई छुट दिएँ। छुट नदिए संख्या 118 हुन्थ्यो।\n\nANSWER: {\"answer\": 91, \"sql\": \"SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE e.entry_route='direct' AND NOT e.is_emergency AND c.status='approved'\"}",
+      "turns": 4,
+      "cost_usd": 0.0332097,
+      "is_error": false,
+      "input_tokens": 26228,
+      "output_tokens": 622
+    },
+    {
+      "id": "q4",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R1",
+        "R6",
+        "R10",
+        "test"
+      ],
+      "gold": 37,
+      "answer": 345.0,
+      "sql": "WITH t AS (SELECT m.family_id, e.membership_id, sum(c.approved_amount) s FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id WHERE c.status='approved' AND NOT coalesce(m.is_test,false) GROUP BY 1,2) SELECT count(DISTINCT family_id) FROM t WHERE s>100000;",
+      "correct": false,
+      "seconds": 19.6,
+      "exit": 0,
+      "text": "345 परिवारले कम्तीमा एक बीमा वर्षमा सीमा नाघे।\n\nमैले सीमा प्रति परिवार प्रति बीमा वर्ष रू १,००,००० मानेको छु। यो नेपालको राष्ट्रिय स्वास्थ्य बीमा कार्यक्रमको आधारभूत सीमा हो। टेबलहरूमा सीमाको कुनै स्तम्भ छैन, त्यसैले यो मेरो अनुमान हो। जेष्ठ नागरिक वा अन्य श्रेणीका लागि फरक सीमा भए नतिजा बदलिन सक्छ।\n\nगणना यसरी गरेको छु:\n- `approved` स्थितिका दावीको `approved_amount` मात्र जोडेको छु।\n- योग membership_id अनुसार निकालेको छ, जसले बीमा वर्ष जनाउँछ।\n- परीक्षण (`is_test`) सदस्यहरू हटाएको छु।\n- कुनै एक membership_id को योग रू १,००,००० भन्दा बढी भएका फरक परिवार गनेको छु।\n\nANSWER: {\"answer\": 345, \"sql\": \"WITH t AS (SELECT m.family_id, e.membership_id, sum(c.approved_amount) s FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id WHERE c.status='approved' AND NOT coalesce(m.is_test,false) GROUP BY 1,2) SELECT count(DISTINCT family_id) FROM t WHERE s>100000;\"}",
+      "turns": 8,
+      "cost_usd": 0.04728319999999999,
+      "is_error": false,
+      "input_tokens": 38025,
+      "output_tokens": 1482
+    },
+    {
+      "id": "q5",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R2",
+        "R3",
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 404250.0,
+      "answer": 994000.0,
+      "sql": "SELECT sum(m.contribution_amount)/100.0 AS govt_rs, count(*) n FROM hi.hospital.memberships m JOIN hi.hospital.families f USING(family_id) WHERE f.subsidy_category <> 'general' AND m.activation_date <= DATE '2026-07-16' AND m.expiry_date >= DATE '2025-07-17'",
+      "correct": false,
+      "seconds": 25.3,
+      "exit": 0,
+      "text": "सरकारले तिरेको रकम निकालें। बाँकी काम अन्तिम उत्तर दिनु मात्र हो।\n\nआर्थिक वर्ष २०८२/८३ (२०२५-०७-१७ देखि २०२६-०७-१६) सँग अवधि मिल्ने बीमा गणना गरें। यस्ता बीमा २४५ वटा `general` बाहेकका श्रेणीका छन्।\n\n- **धारणा १:** `general` बाहेक सबै श्रेणीमा (`ultra_poor`, `severe_disability`, `senior_70`, `hiv_leprosy_mdrtb`, `fchv`) सरकारले पूरै योगदान तिर्छ। तालिकामा सरकारी अंश छुट्टै नभएकाले यो नेपालको बीमा कार्यक्रमको नियमबाट लिइएको हो।\n- **धारणा २:** `contribution_amount` पैसामा छ, किनकि न्यूनतम ३५०००० को अर्थ रु ३,५०० हुन्छ। त्यसैले १०० ले भाग गरें।\n\nकुल सरकारी योगदान रु ९,९४,०००.०० हो।\n\nANSWER: {\"answer\": 994000.00, \"sql\": \"SELECT sum(m.contribution_amount)/100.0 AS govt_rs, count(*) n FROM hi.hospital.memberships m JOIN hi.hospital.families f USING(family_id) WHERE f.subsidy_category <> 'general' AND m.activation_date <= DATE '2026-07-16' AND m.expiry_date >= DATE '2025-07-17'\"}",
+      "turns": 8,
+      "cost_usd": 0.058726200000000006,
+      "is_error": false,
+      "input_tokens": 58486,
+      "output_tokens": 1919
+    },
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": 440.0,
+      "sql": "SELECT count(*) FROM hi.hospital.memberships WHERE expiry_date < DATE '2026-12-17' AND renewal_applied_date IS NOT NULL AND renewal_applied_date <= expiry_date",
+      "correct": false,
+      "seconds": 24.2,
+      "exit": 0,
+      "text": "440 पूरा भएका बीमा वर्षले १०% छुट पाउने भए।\n\nमैले यसरी गणना गरें: म्याद सकिसकेको (`expiry_date` आजभन्दा अघि) र म्याद सकिनु अघि वा सोही दिन `renewal_applied_date` भएको सदस्यता गनें।\n\nडेटामा १०% छुटको नियम कतै लेखिएको छैन। त्यसैले यो मेरो अनुमान हो। मैले समयमै नवीकरण गरेमा छुट पाइन्छ भन्ने मानें। सबै नवीकरण म्याद सकिनु १ देखि ६० दिन अघि भएका छन्, कुनै ढिलो छैन। नवीकरण नगरेका सदस्यता यसमा परेका छैनन्।\n\nछुट नवीकरण गर्दा लाग्ने भएकाले अर्को नियम (जस्तै ३० दिनभित्र मात्र) भए संख्या फरक पर्छ। त्यस्तो नियम भए भन्नुहोस्।\n\nANSWER: {\"answer\": 440, \"sql\": \"SELECT count(*) FROM hi.hospital.memberships WHERE expiry_date < DATE '2026-12-17' AND renewal_applied_date IS NOT NULL AND renewal_applied_date <= expiry_date\"}",
+      "turns": 6,
+      "cost_usd": 0.0532062,
+      "is_error": false,
+      "input_tokens": 46708,
+      "output_tokens": 1975
+    },
+    {
+      "id": "q7",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R6",
+        "R9-calendar",
+        "test"
+      ],
+      "gold": 1485,
+      "answer": 1485.0,
+      "sql": "SELECT COUNT(DISTINCT m.member_id) FROM hi.hospital.members m JOIN hi.hospital.memberships s ON s.family_id=m.family_id WHERE COALESCE(m.is_test,false)=false AND s.activation_date <= DATE '2026-11-17' AND s.expiry_date >= DATE '2026-11-17'",
+      "correct": true,
+      "seconds": 78.3,
+      "exit": 0,
+      "text": "2083 मंसिर १ = 2026-11-17 AD. Active means the family had a membership with `activation_date <= date <= expiry_date`. I counted distinct members and excluded test records (`is_test`).\n\nAD date is my own conversion, not looked up. Mangsir 1 can fall on Nov 16 or 17, so the count could shift slightly if it is Nov 16.\n\nResult: 1485 active insured members.\n\nANSWER: {\"answer\": 1485, \"sql\": \"SELECT COUNT(DISTINCT m.member_id) FROM hi.hospital.members m JOIN hi.hospital.memberships s ON s.family_id=m.family_id WHERE COALESCE(m.is_test,false)=false AND s.activation_date <= DATE '2026-11-17' AND s.expiry_date >= DATE '2026-11-17'\"}",
+      "turns": 5,
+      "cost_usd": 0.040202299999999996,
+      "is_error": false,
+      "input_tokens": 35367,
+      "output_tokens": 935
+    },
+    {
+      "id": "q8",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "rules": [
+        "R8",
+        "R10",
+        "test"
+      ],
+      "gold": 7752.0,
+      "answer": 0.0,
+      "sql": "SELECT sum(c.approved_amount - c.claimed_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE e.visit_type='AMBULANCE' AND f.subsidy_category='ultra_poor' AND c.status='approved'",
+      "correct": false,
+      "seconds": 35.4,
+      "exit": 0,
+      "text": "ऐन अनुसार अति गरिब परिवारका स्वीकृत एम्बुलेन्स दाबीमा बढी भुक्तानी **रु. 0** छ। तर \"बढी भुक्तानी\" को अर्थ मैले दाबी गरिएको रकमभन्दा बढी स्वीकृत भएको भनेर लिएँ। यो व्याख्या ठीक नहुन सक्छ।\n\n- अति गरिब (`ultra_poor`) परिवारका एम्बुलेन्स दाबी ९ वटा छन्। ती मध्ये ८ वटा स्वीकृत छन्, र १ वटा `pending` छ।\n- ती ८ वटै स्वीकृत दाबीमा `approved_amount` र `claimed_amount` बराबर छन्। कुनै दाबीमा स्वीकृत रकम दाबीभन्दा बढी छैन।\n- डेटामा एम्बुलेन्सको भुक्तानी सीमा (cap) वा तोकिएको दर भएको तालिका छैन। त्यसैले त्यस्तो सीमासँग तुलना गर्न सकिएन।\n- रकमहरू सायद पैसा (रुपैयाँको सयौं भाग) मा राखिएका छन्। एम्बुलेन्सको सबैभन्दा ठूलो दाबी 449300 छ। पैसा मान्दा यो रु. 4,493 हुन्छ। रुपैयाँ मान्दा आन्तरिक (IPD) दाबीको औसत ४७ लाखभन्दा बढी हुन्छ, जुन अव्यावहारिक देखिन्छ। यो अनुमान मात्र हो।\n\nकुनै नीतिगत सीमा (जस्तै प्रति एम्बुलेन्स दाबी निश्चित रकम) को तुलनामा चाहिएको हो भने त्यो सीमा बताउनुहोस्। म फेरि गणना गर्छु।\n\nANSWER: {\"answer\": 0, \"sql\": \"SELECT sum(c.approved_amount - c.claimed_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE e.visit_type='AMBULANCE' AND f.subsidy_category='ultra_poor' AND c.status='approved'\"}",
+      "turns": 12,
+      "cost_usd": 0.08589250000000001,
+      "is_error": false,
+      "input_tokens": 78186,
+      "output_tokens": 3395
+    }
+  ]
+}

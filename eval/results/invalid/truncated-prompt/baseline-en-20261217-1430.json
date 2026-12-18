@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "arm": "baseline",
+    "lang": "en",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1430",
+    "correct_runs": 2,
+    "total_runs": 8,
+    "questions_majority_correct": 2
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 976191900.0,
+      "sql": "SELECT sum(approved_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE c.status='approved' AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01'",
+      "correct": false,
+      "seconds": 16.7,
+      "exit": 0,
+      "text": "Total approved: Rs 976,191,900.\n\nFY 2082/83 runs Shrawan 1, 2082 to Ashadh end, 2083. That is BS dates 2082-04-01 up to, but not including, 2083-04-01. I filtered on encounter date, which is the date of care. I counted only claims with status `approved`. Pending and rejected claims have an approved amount of 0 anyway.\n\nANSWER: {\"answer\": 976191900.00, \"sql\": \"SELECT sum(approved_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE c.status='approved' AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01'\"}",
+      "turns": 7,
+      "cost_usd": 0.0489132,
+      "is_error": false,
+      "input_tokens": 36421,
+      "output_tokens": 1101
+    },
+    {
+      "id": "q2",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R7",
+        "R9",
+        "test"
+      ],
+      "gold": 208,
+      "answer": 113.0,
+      "sql": "SELECT count(*) FILTER (WHERE date_diff('day',c.evaluated_date,c.paid_date)>30) late FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01'",
+      "correct": false,
+      "seconds": 19.1,
+      "exit": 0,
+      "text": "Late = paid more than 30 days after `evaluated_date`. FY 2082/83 = BS 2082-04-01 to 2083-03-31, by encounter date.\n\n**113** claims paid late. The data has no stated deadline, so the 30-day cutoff is my assumption.\n\nANSWER: {\"answer\": 113, \"sql\": \"SELECT count(*) FILTER (WHERE date_diff('day',c.evaluated_date,c.paid_date)>30) late FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01'\"}",
+      "turns": 6,
+      "cost_usd": 0.041664,
+      "is_error": false,
+      "input_tokens": 36573,
+      "output_tokens": 1075
+    },
+    {
+      "id": "q3",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R5",
+        "test"
+      ],
+      "gold": 91,
+      "answer": 91.0,
+      "sql": "SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING (encounter_id) WHERE c.status='approved' AND NOT e.is_emergency AND e.entry_route='direct'",
+      "correct": true,
+      "seconds": 18.7,
+      "exit": 0,
+      "text": "91 approved claims broke the referral rule. I counted claims with status `approved` whose encounter was non-emergency and had `entry_route = 'direct'`. Those members skipped referral for a non-emergency visit.\n\nThe data doesn't define the rule, so this is my reading of it. I treated `first_service_point` as a valid entry route. I also treated emergency and ambulance visits as exempt. Every `referred` encounter has a slip number, so none broke the rule through a missing slip.\n\nANSWER: {\"answer\": 91, \"sql\": \"SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING (encounter_id) WHERE c.status='approved' AND NOT e.is_emergency AND e.entry_route='direct'\"}",
+      "turns": 8,
+      "cost_usd": 0.044876700000000005,
+      "is_error": false,
+      "input_tokens": 37445,
+      "output_tokens": 1253
+    },
+    {
+      "id": "q4",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R1",
+        "R6",
+        "R10",
+        "test"
+      ],
+      "gold": 37,
+      "answer": 44.0,
+      "sql": "SELECT count(DISTINCT family_id) FROM (SELECT m.family_id, m.membership_id, sum(c.approved_amount) a FROM hi.hospital.memberships m JOIN hi.hospital.encounters e ON e.membership_id=m.membership_id JOIN hi.hospital.claims c ON c.encounter_id=e.encounter_id WHERE c.status='approved' GROUP BY ALL) WHERE a > 10000000",
+      "correct": false,
+      "seconds": 17.2,
+      "exit": 0,
+      "text": "44 families went over the ceiling in at least one membership year. The data has no ceiling column, so two things here are my assumptions:\n\n- **Ceiling:** I used NPR 100,000 per membership year, the standard national insurance annual limit. Please confirm this is the ceiling you mean.\n- **Units:** I treated amounts as paisa, so the cutoff is 10,000,000 in the table. The smallest `contribution_amount` is 350,000, which reads as NPR 3,500 only if the amounts are in paisa.\n\nI summed approved claim amounts for each membership (status = approved) and counted distinct families with any membership total above the cutoff.\n\nANSWER: {\"answer\": 44, \"sql\": \"SELECT count(DISTINCT family_id) FROM (SELECT m.family_id, m.membership_id, sum(c.approved_amount) a FROM hi.hospital.memberships m JOIN hi.hospital.encounters e ON e.membership_id=m.membership_id JOIN hi.hospital.claims c ON c.encounter_id=e.encounter_id WHERE c.status='approved' GROUP BY ALL) WHERE a > 10000000\"}",
+      "turns": 9,
+      "cost_usd": 0.0523381,
+      "is_error": false,
+      "input_tokens": 49543,
+      "output_tokens": 1643
+    },
+    {
+      "id": "q5",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R2",
+        "R3",
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 404250.0,
+      "answer": 451500.0,
+      "sql": "SELECT sum(contribution_amount)/100.0 AS gov FROM hi.hospital.memberships m JOIN hi.hospital.families f USING(family_id) WHERE activation_date >= DATE '2025-07-17' AND activation_date < DATE '2026-07-17' AND f.subsidy_category <> 'general'",
+      "correct": false,
+      "seconds": 15.2,
+      "exit": 0,
+      "text": "Gov paid ₹451,500.00 for FY 2082/83 (activations 2025-07-17 to 2026-07-16).\n\nAssumptions:\n- `contribution_amount` is in paisa, so I divided by 100. The max of 630000 matches the premium for a 9-member family: 3500 + 4×700 = 6300 rupees.\n- Government pays the full contribution for every non-`general` subsidy category: ultra_poor, severe_disability, hiv_leprosy_mdrtb, fchv and senior_70. This is the rule I know from the national program. No table in the data records the subsidy share, so I did not confirm it there.\n- Fiscal year 2082/83 runs from Shrawan 1, 2082 (2025-07-17) to the end of Ashadh 2083 (2026-07-16). I took these dates from memory of the calendar. No memberships activated on 2025-07-16 or 2026-07-16, so a one-day shift in either boundary would not change the total.\n\nThe total covers 111 memberships.\n\nANSWER: {\"answer\": 451500.00, \"sql\": \"SELECT sum(contribution_amount)/100.0 AS gov FROM hi.hospital.memberships m JOIN hi.hospital.families f USING(family_id) WHERE activation_date >= DATE '2025-07-17' AND activation_date < DATE '2026-07-17' AND f.subsidy_category <> 'general'\"}",
+      "turns": 6,
+      "cost_usd": 0.046117899999999996,
+      "is_error": false,
+      "input_tokens": 36072,
+      "output_tokens": 1541
+    },
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": 440.0,
+      "sql": "SELECT count(*) FROM hi.hospital.memberships m WHERE m.expiry_date < DATE '2026-12-17' AND m.renewal_applied_date IS NOT NULL AND m.renewal_applied_date <= m.expiry_date",
+      "correct": false,
+      "seconds": 24.3,
+      "exit": 0,
+      "text": "440 completed membership years got the 10% discount. The data has no discount flag or rule, so this rests on an assumption I took from how Nepal's scheme works.\n\n**Assumption:** a year earns the discount if the family applied to renew on or before that year's `expiry_date`. A year counts as completed if its `expiry_date` is before today (2026-12-17).\n\n**Caveat:** 11 of the 440 years have no following membership row. If you only want renewals that led to a next-year membership, the answer is 429.\n\nANSWER: {\"answer\": 440, \"sql\": \"SELECT count(*) FROM hi.hospital.memberships m WHERE m.expiry_date < DATE '2026-12-17' AND m.renewal_applied_date IS NOT NULL AND m.renewal_applied_date <= m.expiry_date\"}",
+      "turns": 7,
+      "cost_usd": 0.0594538,
+      "is_error": false,
+      "input_tokens": 53193,
+      "output_tokens": 1689
+    },
+    {
+      "id": "q7",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R6",
+        "R9-calendar",
+        "test"
+      ],
+      "gold": 1485,
+      "answer": 1485.0,
+      "sql": "SELECT count(DISTINCT m.member_id) FROM hi.hospital.memberships s JOIN hi.hospital.members m ON m.family_id = s.family_id AND coalesce(m.is_test,false)=false WHERE DATE '2026-11-17' BETWEEN s.activation_date AND s.expiry_date",
+      "correct": true,
+      "seconds": 15.7,
+      "exit": 0,
+      "text": "2083-08-01 BS falls on about 2026-11-17 AD. I converted from memory because the database has no BS calendar table. The count is 1485 for 2026-11-16, 17 and 18 alike, so a one-day error in the conversion doesn't change it.\n\nActive means the date falls between `activation_date` and `expiry_date` of a family membership. I counted members of those families and excluded test records (`is_test`).\n\nANSWER: {\"answer\": 1485, \"sql\": \"SELECT count(DISTINCT m.member_id) FROM hi.hospital.memberships s JOIN hi.hospital.members m ON m.family_id = s.family_id AND coalesce(m.is_test,false)=false WHERE DATE '2026-11-17' BETWEEN s.activation_date AND s.expiry_date\"}",
+      "turns": 5,
+      "cost_usd": 0.0425758,
+      "is_error": false,
+      "input_tokens": 27183,
+      "output_tokens": 1294
+    },
+    {
+      "id": "q8",
+      "run": 1,
+      "lang": "en",
+      "arm": "baseline",
+      "rules": [
+        "R8",
+        "R10",
+        "test"
+      ],
+      "gold": 7752.0,
+      "answer": 0.0,
+      "sql": "SELECT sum(GREATEST(c.approved_amount-c.claimed_amount,0)) FROM hi.hospital.claims c JOIN hi.hospital.encounters e ON e.encounter_id=c.encounter_id JOIN hi.hospital.memberships m ON m.membership_id=e.membership_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE c.status='approved' AND e.visit_type='AMBULANCE' AND f.subsidy_category='ultra_poor'",
+      "correct": false,
+      "seconds": 96.7,
+      "exit": 0,
+      "text": "Overpaid amount is Rs 0.00 on the data available. I'm not fully sure this matches what you mean by \"overpaid\".\n\nI took \"overpaid\" to mean approved amount above claimed amount. There are 8 approved ambulance claims for `ultra_poor` families, and on every one the approved amount equals the claimed amount. Across all 69 approved ambulance claims, none is approved above its claimed amount.\n\nThe database has no tariff or cap table, so I can't test the claims against an official ambulance reimbursement limit. If you have such a limit, send it and I'll rerun the check. The amounts also look like paisa, not rupees, but with zero overpayment that doesn't change the result.\n\nANSWER: {\"answer\": 0.00, \"sql\": \"SELECT sum(GREATEST(c.approved_amount-c.claimed_amount,0)) FROM hi.hospital.claims c JOIN hi.hospital.encounters e ON e.encounter_id=c.encounter_id JOIN hi.hospital.memberships m ON m.membership_id=e.membership_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE c.status='approved' AND e.visit_type='AMBULANCE' AND f.subsidy_category='ultra_poor'\"}",
+      "turns": 10,
+      "cost_usd": 0.06341659999999999,
+      "is_error": false,
+      "input_tokens": 59257,
+      "output_tokens": 2146
+    }
+  ]
+}

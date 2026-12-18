@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "arm": "uc-check",
+    "tool_arm": "uc",
+    "lang": "en",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1927",
+    "correct_runs": 0,
+    "total_runs": 1,
+    "questions_majority_correct": 0
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-check",
+      "qv": 1,
+      "rules": [
+        "R9",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 9761919.0,
+      "sql": "select sum(c.approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'",
+      "correct": false,
+      "seconds": 23.4,
+      "exit": 0,
+      "text": "FY 2082/83 total approved claim amount is Rs 9,761,919. It covers 822 approved claims, one per encounter.\n\nFY 2082/83 runs from 2082-04-01 to 2083-03-end in BS. I filtered on `encounters.encounter_date_bs`, which is the date of care, and counted only claims with status `approved`.\n\nANSWER: {\"answer\": 9761919.00, \"sql\": \"select sum(c.approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'\"}",
+      "turns": 12,
+      "cost_usd": 0.0638808,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_search",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"approved claim amount\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"fiscal year\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/00d51c78-fbff-49d1-a758-e6705c4d8e76\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"claim\", \"max_results\": 10}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.encounters\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/2e157836-b315-427b-9af1-97294dd1bca4\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/28d264c2-cdcd-4902-8779-0bdf1e15be0f\"}",
+        "mcp__sql__run_sql {\"query\": \"select status, count(*), sum(approved_amount), count(approved_amount) from hi.hospital.claims group by 1\"}",
+        "mcp__sql__run_sql {\"query\": \"select min(encounter_date_bs), max(encounter_date_bs), count(*), count(distinct encounter_id) from hi.hospital.encounters\"}",
+        "mcp__sql__run_sql {\"query\": \"select sum(c.approved_amount), count(*), count(distinct c.encounter_id) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter"
+      ],
+      "tool_failed": false,
+      "input_tokens": 64227,
+      "output_tokens": 1375
+    }
+  ]
+}

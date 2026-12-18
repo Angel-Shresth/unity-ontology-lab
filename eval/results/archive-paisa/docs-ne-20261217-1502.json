@@ -1,0 +1,199 @@
+{
+  "summary": {
+    "arm": "docs",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1502",
+    "correct_runs": 7,
+    "total_runs": 8,
+    "questions_majority_correct": 7
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 9697048.0,
+      "sql": "SELECT sum(c.approved_amount)/100.0 AS rupees, count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id WHERE e.encounter_date_bs BETWEEN '2082-04-01' AND '2083-03-32' AND m.is_test=false AND m.family_id NOT IN (SELECT family_id FROM hi.hospital.members WHERE is_test)",
+      "correct": true,
+      "seconds": 13.1,
+      "exit": 0,
+      "text": "FY 2082/83 (2082-04-01 to 2083-03-end BS) में स्वीकृत दाबी रकम जम्मा रु. 96,97,048.00 छ।\n\n- test सदस्य र उनका परिवार हटाइयो।\n- रकम पैसामा थियो, १०० ले भाग गरियो।\n- गणनामा १,०४५ दाबी परे। rejected र pending दाबीको approved_amount शून्य छ, त्यसैले फरक परेन।\n\nANSWER: {\"answer\": 9697048.00, \"sql\": \"SELECT sum(c.approved_amount)/100.0 AS rupees, count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id WHERE e.encounter_date_bs BETWEEN '2082-04-01' AND '2083-03-32' AND m.is_test=false AND m.family_id NOT IN (SELECT family_id FROM hi.hospital.members WHERE is_test)\"}",
+      "turns": 7,
+      "cost_usd": 0.0585638,
+      "is_error": false,
+      "input_tokens": 45622,
+      "output_tokens": 1118
+    },
+    {
+      "id": "q2",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R7",
+        "R9",
+        "test"
+      ],
+      "gold": 208,
+      "answer": 208.0,
+      "sql": "SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m USING(member_id) WHERE NOT coalesce(m.is_test,false) AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs <= '2083-03-32' AND c.paid_date IS NOT NULL AND c.paid_date - c.evaluated_date > 15",
+      "correct": true,
+      "seconds": 17.0,
+      "exit": 0,
+      "text": "२०८२/८३ मा भुक्तानी ढिलो भएका दाबी: **२०८**।\n\n- गणना: आर्थिक वर्ष २०८२-०४-०१ देखि २०८३-०३-मसान्तसम्मको उपचार मितिका दाबी। `evaluated_date` पछि १५ दिनभन्दा बढी लागेर `paid_date` भएकालाई ढिलो मानियो।\n- परीक्षण (`is_test`) सदस्य हटाइएको छ।\n- भुक्तानी नभएका (`paid_date` खाली) दाबी ढिलो गनिएको छैन।\n- एम्बुलेन्स, आकस्मिक, IPD र OPD सबै प्रकारका दाबी समावेश छन्। \"उपचार\" ले एम्बुलेन्स छुटाउँछ कि भन्ने स्पष्ट थिएन।\n\nANSWER: {\"answer\": 208, \"sql\": \"SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m USING(member_id) WHERE NOT coalesce(m.is_test,false) AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs <= '2083-03-32' AND c.paid_date IS NOT NULL AND c.paid_date - c.evaluated_date > 15\"}",
+      "turns": 6,
+      "cost_usd": 0.0469228,
+      "is_error": false,
+      "input_tokens": 46331,
+      "output_tokens": 1359
+    },
+    {
+      "id": "q3",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R5",
+        "test"
+      ],
+      "gold": 91,
+      "answer": 91.0,
+      "sql": "SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m USING(member_id) WHERE NOT m.is_test AND e.entry_route='direct' AND NOT e.is_emergency AND c.status='approved'",
+      "correct": true,
+      "seconds": 11.7,
+      "exit": 0,
+      "text": "प्रेषण नियम (R5) उल्लङ्घन गरेका स्वीकृत दाबी **९१** वटा छन्।\n\nमैले यी सर्त लगाएँ:\n- `entry_route = 'direct'`\n- `is_emergency = false`\n- दाबीको `status = 'approved'`\n- परीक्षण (`is_test`) सदस्यहरू गणनामा नराखेको\n\nANSWER: {\"answer\": 91, \"sql\": \"SELECT count(*) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m USING(member_id) WHERE NOT m.is_test AND e.entry_route='direct' AND NOT e.is_emergency AND c.status='approved'\"}",
+      "turns": 5,
+      "cost_usd": 0.036355900000000003,
+      "is_error": false,
+      "input_tokens": 33411,
+      "output_tokens": 724
+    },
+    {
+      "id": "q4",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R1",
+        "R6",
+        "R10",
+        "test"
+      ],
+      "gold": 37,
+      "answer": 37.0,
+      "sql": "WITH t AS (SELECT DISTINCT family_id FROM hi.hospital.members WHERE is_test), u AS (SELECT ms.membership_id, ms.family_id, f.family_size, SUM(c.approved_amount) used FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.memberships ms ON ms.membership_id=e.membership_id JOIN hi.hospital.families f ON f.family_id=ms.family_id WHERE ms.family_id NOT IN (SELECT family_id FROM t) GROUP BY ALL) SELECT COUNT(DISTINCT family_id) FROM u WHERE used > LEAST(20000000, 10000000 + GREATEST(family_size-5,0)*2000000)",
+      "correct": true,
+      "seconds": 19.6,
+      "exit": 0,
+      "text": "कम्तीमा एक बीमा वर्षमा वार्षिक सीमा नाघ्ने परिवार **३७** छन्।\n\n- मैले परिवारको हरेक बीमा वर्ष (membership) मा approved_amount जोडेँ।\n- सीमा: ५ जनासम्म रु. १,००,०००। थप प्रति सदस्य रु. २०,००० र बढीमा रु. २,००,०००।\n- रकम पैसामा छ, त्यसैले १ रुपैयाँ = १०० पैसा मानेर तुलना गरेँ।\n- `is_test` सदस्य भएका परिवार हटाएँ।\n- rejected र pending दाबीको approved_amount ० छ, त्यसैले ती आफैं बाहिरिन्छन्।\n- सरलीकरण: ७०+ जेष्ठ नागरिकको छुट्टै सीमा र रोगअनुसारको थप सीमा (disease top-up) गणनामा लिइनँ।\n\nANSWER: {\"answer\": 37, \"sql\": \"WITH t AS (SELECT DISTINCT family_id FROM hi.hospital.members WHERE is_test), u AS (SELECT ms.membership_id, ms.family_id, f.family_size, SUM(c.approved_amount) used FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.memberships ms ON ms.membership_id=e.membership_id JOIN hi.hospital.families f ON f.family_id=ms.family_id WHERE ms.family_id NOT IN (SELECT family_id FROM t) GROUP BY ALL) SELECT COUNT(DISTINCT family_id) FROM u WHERE used > LEAST(20000000, 10000000 + GREATEST(family_size-5,0)*2000000)\"}",
+      "turns": 9,
+      "cost_usd": 0.0516439,
+      "is_error": false,
+      "input_tokens": 47766,
+      "output_tokens": 1706
+    },
+    {
+      "id": "q5",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R2",
+        "R3",
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 404250.0,
+      "answer": 404250.0,
+      "sql": "select count(*) n, sum(m.contribution_amount*case f.subsidy_category when 'general' then 0 when 'fchv' then 0.5 else 1 end)/100.0 gov from hi.hospital.memberships m join hi.hospital.families f using(family_id) where m.activation_date between DATE '2025-07-17' and DATE '2026-07-16' and m.family_id not in (select family_id from hi.hospital.members where is_test)",
+      "correct": true,
+      "seconds": 14.7,
+      "exit": 0,
+      "text": "FY 2082/83 (2025-07-17 से 2026-07-16) मा सक्रिय भएका ३३१ बीमामध्ये सरकारले रु. ४,०४,२५० तिर्‍यो।\n\n- **गणना:** सरकारले अति गरिब, अपाङ्गता, एचआईभी/कुष्ठरोग/एमडीआर-टीबी र ७० वर्ष माथिका वर्गको योगदान १००% तिर्छ। FCHV परिवारको ५०% तिर्छ। सामान्य परिवारको शून्य हो।\n- **रकम:** `contribution_amount` पैसामा छ, त्यसैले १०० ले भाग गरेर रुपैयाँ निकालेको हुँ।\n- **परीक्षण डेटा:** `is_test` सदस्य भएका परिवार हटाएको छु।\n- **सरलीकरण:** एउटा परिवारलाई एउटै subsidy वर्ग मानेको छु।\n\nANSWER: {\"answer\": 404250.00, \"sql\": \"select count(*) n, sum(m.contribution_amount*case f.subsidy_category when 'general' then 0 when 'fchv' then 0.5 else 1 end)/100.0 gov from hi.hospital.memberships m join hi.hospital.families f using(family_id) where m.activation_date between DATE '2025-07-17' and DATE '2026-07-16' and m.family_id not in (select family_id from hi.hospital.members where is_test)\"}",
+      "turns": 6,
+      "cost_usd": 0.0397878,
+      "is_error": false,
+      "input_tokens": 33538,
+      "output_tokens": 1094
+    },
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": 72.0,
+      "sql": "select count(*) from hi.hospital.memberships ms where ms.expiry_date < DATE '2026-11-30' and ms.renewal_applied_date is not null and ms.renewal_applied_date <= ms.expiry_date - 30 and ms.family_id not in (select family_id from hi.hospital.members where is_test) and not exists (select 1 from hi.hospital.encounters e join hi.hospital.claims c on c.encounter_id=e.encounter_id where e.membership_id=ms.membership_id and c.status='approved' and c.approved_amount>0)",
+      "correct": false,
+      "seconds": 20.4,
+      "exit": 0,
+      "text": "72 पूरा भएका बीमा वर्षले १०% छुट पाउने भए।\n\nमैले यी सर्त लगाएँ:\n- **पूरा भएको वर्ष:** `expiry_date` आजको मिति (2026-11-30) भन्दा अगाडि छ।\n- **नियमित नवीकरण:** `renewal_applied_date` भरिएको छ र म्याद सकिनुभन्दा कम्तीमा ३० दिन अगाडि परेको छ।\n- **लाभ प्रयोग नभएको:** त्यो बीमा वर्षमा स्वीकृत (`approved`) दाबी छैन। अस्वीकृत र बाँकी (`pending`) दाबीमा रकम स्वीकृत भएको छैन, त्यसैले ती गनिएनन्।\n- **परीक्षण डेटा:** `is_test` भएका सदस्य भएका परिवार हटाइयो।\n\n`renewal_applied_date` र `expiry_date` एउटै `memberships` पङ्क्तिमा छन्, त्यसैले मैले त्यही पङ्क्तिका मिति तुलना गरें। म्याद ठ्याक्कै 2026-11-30 मा सकिने ४ वटा बीमा वर्ष \"पूरा भएको\" मा गनिएनन्।\n\nANSWER: {\"answer\": 72, \"sql\": \"select count(*) from hi.hospital.memberships ms where ms.expiry_date < DATE '2026-11-30' and ms.renewal_applied_date is not null and ms.renewal_applied_date <= ms.expiry_date - 30 and ms.family_id not in (select family_id from hi.hospital.members where is_test) and not exists (select 1 from hi.hospital.encounters e join hi.hospital.claims c on c.encounter_id=e.encounter_id where e.membership_id=ms.membership_id and c.status='approved' and c.approved_amount>0)\"}",
+      "turns": 8,
+      "cost_usd": 0.051485500000000003,
+      "is_error": false,
+      "input_tokens": 46691,
+      "output_tokens": 1791
+    },
+    {
+      "id": "q7",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R6",
+        "R9-calendar",
+        "test"
+      ],
+      "gold": 1485,
+      "answer": 1485.0,
+      "sql": "SELECT count(DISTINCT m.member_id) FROM hi.hospital.members m WHERE m.is_test IS NOT TRUE AND m.family_id NOT IN (SELECT family_id FROM hi.hospital.members WHERE is_test) AND EXISTS (SELECT 1 FROM hi.hospital.memberships s WHERE s.family_id=m.family_id AND DATE '2026-11-17' BETWEEN s.activation_date AND s.expiry_date)",
+      "correct": true,
+      "seconds": 17.0,
+      "exit": 0,
+      "text": "२०८३ मंसिर १ गते (२०२६-११-१७ AD) सक्रिय बीमित सदस्य १,४८५ जना थिए।\n\nमैले मंसिर १ को मिति AD मा बदलें। आजको मिति २०८३-०८-१४ हो र यो २०२६-११-३० बराबर हुन्छ, त्यसैले १३ दिन पछाडि गएर मिति निकालें। त्यसपछि त्यो मिति `activation_date` र `expiry_date` बीच पर्ने बीमा भएका परिवारका सदस्य गनें। परीक्षण डेटा (`is_test`) भएका सदस्य र त्यस्ता सदस्य भएका पूरै परिवार गणनाबाट हटाएँ।\n\nANSWER: {\"answer\": 1485, \"sql\": \"SELECT count(DISTINCT m.member_id) FROM hi.hospital.members m WHERE m.is_test IS NOT TRUE AND m.family_id NOT IN (SELECT family_id FROM hi.hospital.members WHERE is_test) AND EXISTS (SELECT 1 FROM hi.hospital.memberships s WHERE s.family_id=m.family_id AND DATE '2026-11-17' BETWEEN s.activation_date AND s.expiry_date)\"}",
+      "turns": 5,
+      "cost_usd": 0.0386174,
+      "is_error": false,
+      "input_tokens": 33189,
+      "output_tokens": 1037
+    },
+    {
+      "id": "q8",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "rules": [
+        "R8",
+        "R10",
+        "test"
+      ],
+      "gold": 7752.0,
+      "answer": 7752.0,
+      "sql": "SELECT count(*), sum(greatest(c.approved_amount-200000,0))/100.0 AS excess FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE NOT m.is_test AND e.visit_type='AMBULANCE' AND e.is_emergency AND c.status='approved' AND f.subsidy_category='ultra_poor'",
+      "correct": true,
+      "seconds": 15.7,
+      "exit": 0,
+      "text": "अति गरिब परिवारका ८ वटा स्वीकृत एम्बुलेन्स दाबीमा रु. ७,७५२.०० बढी भुक्तानी भयो।\n\nनियम R8 अनुसार सीमा रु. २,००० हो। यसले सीमाभन्दा माथिको स्वीकृत रकम जोडेको छ। रकम पैसामा थियो, त्यसैले १०० ले भाग गरेको छ। परीक्षण डेटा हटाइएको छ।\n\nANSWER: {\"answer\": 7752.00, \"sql\": \"SELECT count(*), sum(greatest(c.approved_amount-200000,0))/100.0 AS excess FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE NOT m.is_test AND e.visit_type='AMBULANCE' AND e.is_emergency AND c.status='approved' AND f.subsidy_category='ultra_poor'\"}",
+      "turns": 7,
+      "cost_usd": 0.0459094,
+      "is_error": false,
+      "input_tokens": 46972,
+      "output_tokens": 1222
+    }
+  ]
+}

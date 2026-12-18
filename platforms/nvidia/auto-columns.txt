@@ -1,0 +1,41 @@
+## Encounter: A patient encounter record in the healthcare system.
+  encounterDateBs        Records the patient encounter date in the Bikram Samvat calendar system, which uses a year-month-day format.  samples=['2082-06-31', '2082-06-05', '2082-02-03', '2082-12-08', '2081-10-22']
+  Encounter ID           Identifies the unique patient encounter record that is referenced by claims to link each claim to a specific healthcare visit.  samples=['1', '2', '3', '4', '5']
+  Entry Route            Describes the pathway through which the patient entered the healthcare facility, with sample values including first_service_point, referred, and direct.  samples=['first_service_point', 'referred', 'direct']
+  Is Emergency           Indicates whether the encounter was classified as an emergency visit, with sample values of True or False.  samples=['False', 'True']
+  Referral Slip No       Provides the unique identifier printed on a referral slip that links the patient to a specialist or facility, with sample values formatted as RS-XXXXX.  samples=['RS-55688', 'RS-58735', 'RS-64579', 'RS-43193', 'RS-71242']
+  Visit Type             Classifies the patient visit as outpatient, emergency, or inpatient, with sample values including OPD, EMERGENCY, and IPD.  samples=['OPD', 'EMERGENCY', 'IPD', 'AMBULANCE']
+
+## Family: A household unit with demographic and subsidy information.
+  District               district records the administrative district where the family resides.  samples=['Lalitpur', 'Bhaktapur', 'Kathmandu', 'Morang', 'Surkhet']
+  districtNe             district_ne stores the district name in Nepali language.  samples=['ललितपुर', 'भक्तपुर', 'काठमाडौं', 'मोरङ', 'सुर्खेत']
+  Family ID              family_id uniquely identifies each household in the dataset.  samples=['1', '2', '3', '4', '5']
+  Family Size            family_size represents the number of members in the household.  samples=['4', '5', '3', '6', '7']
+  Province               province indicates the province of residence for the family.  samples=['Bagmati', 'Koshi', 'Karnali', 'Gandaki', 'Madhesh']
+  Subsidy Category       subsidy_category classifies the type of subsidy received, including general, ultra_poor, fchv, severe_disability, and hiv_leprosy_mdrtb.  samples=['general', 'ultra_poor', 'fchv', 'severe_disability', 'hiv_leprosy_mdrtb']
+
+## Insurance Claim: A request for payment of services rendered under an insurance policy.
+  Approved Amount        Indicates the final dollar amount authorized for payment after claim review.  samples=['0', '1128', '3516', '7746', '5878']
+  Claimed Amount         Represents the total dollar amount originally billed for the insurance claim.  samples=['1128', '3516', '4767', '7746', '5878']
+  Claim ID               Identifies the unique insurance claim record within the claims table.  samples=['1', '2', '3', '4', '5']
+  Evaluated Date         Records the date the claim was reviewed and assessed in YYYY-MM-DD format.  samples=
+  Paid Date              Records the date the approved payment was issued to the provider in YYYY-MM-DD format.  samples=
+  Status                 Describes the current processing state of the claim, such as approved, rejected, or pending.  samples=['approved', 'rejected', 'pending']
+
+## Member: 
+  Birth Year AD          The year of birth according to the Anno Domini calendar, represented as a bigint with sample values 2011, 1970, 1960, 1984, and 1996.  samples=['2011', '1970', '1960', '1984', '1996']
+  Family ID              A grouping identifier that links members to their respective families, represented as a bigint value.  samples=['1', '14', '32', '42', '143']
+  Is Test                A flag indicating whether the member record is a test entry, represented as a boolean with sample values False and True.  samples=['False', 'True']
+  Member ID              A unique identifier for each member in the system, represented as a sequential bigint value.  samples=['1', '2', '3', '4', '5']
+  nameEn                 The member's name in English transliteration, represented as text with sample values including every name listed.  samples=['Hari Poudel', 'Sarita Poudel', 'Binod Chaudhary', 'Krishna Magar', 'Deepak Tamang']
+  nameNe                 The member's name written in Nepali script, represented as text with sample values including every name listed.  samples=['हरि पौडेल', 'सरिता पौडेल', 'बिनोद चौधरी', 'कृष्ण मगर', 'दीपक तामाङ']
+  Sex                    The biological sex of the member, represented as text with sample values M and F.  samples=['M', 'F']
+
+## Membership: A membership record representing a member's participation in a family unit for a specific year.
+  Activation Date        Records the date the membership became active, formatted as YYYY-MM-DD.  samples=
+  Contribution Amount    Stores the membership contribution in the smallest currency unit, with sample values indicating amounts like 3500 representing $35.00.  samples=['3500', '4200', '4900', '5600', '6300']
+  Expiry Date            Records the date the membership period ends, formatted as YYYY-MM-DD.  samples=
+  Family ID              Groups members into a family unit, allowing multiple family members to share a single membership record for a given year.  samples=['2', '6', '13', '16', '17']
+  Membership ID          Identifies the membership record that links a family member to their family unit for a specific year.  samples=['11', '12', '21', '22', '23']
+  Membership Year        Specifies the calendar year to which the membership applies, distinguishing annual renewals or new enrollments.  samples=['1', '2', '3']
+  Renewal Applied Date   Records the date a renewal was processed for the membership, formatted as YYYY-MM-DD.  samples=

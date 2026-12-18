@@ -1,0 +1,263 @@
+{
+ "title": "Databricks Unity Ontology: 5 classes, 5 relationships, 11 rule pages (25 properties not drawn)",
+ "nodes": [
+  {
+   "id": "pages/2e157836-b315-427b-9af1-97294dd1bca4",
+   "label": "Claim",
+   "type": "concept",
+   "detail": "Class (derived, DRAFT): Insurance claims"
+  },
+  {
+   "id": "t:hi.hospital.claims",
+   "label": "claims",
+   "type": "table",
+   "detail": "hi.hospital.claims"
+  },
+  {
+   "id": "pages/21b473b4-0e03-4b1c-a51a-04e499e548a5",
+   "label": "Encounter",
+   "type": "concept",
+   "detail": "Class (derived, DRAFT): Hospital visits"
+  },
+  {
+   "id": "t:hi.hospital.encounters",
+   "label": "encounters",
+   "type": "table",
+   "detail": "hi.hospital.encounters"
+  },
+  {
+   "id": "pages/cd40daa4-fbfe-4b39-89cd-b594c5cd92aa",
+   "label": "Family",
+   "type": "concept",
+   "detail": "Class (derived, DRAFT): Insured families"
+  },
+  {
+   "id": "t:hi.hospital.families",
+   "label": "families",
+   "type": "table",
+   "detail": "hi.hospital.families"
+  },
+  {
+   "id": "pages/0878600d-625b-4665-99fb-a123bf6a4aaa",
+   "label": "Member",
+   "type": "concept",
+   "detail": "Class (derived, DRAFT): Insured members"
+  },
+  {
+   "id": "t:hi.hospital.members",
+   "label": "members",
+   "type": "table",
+   "detail": "hi.hospital.members"
+  },
+  {
+   "id": "pages/a5aeb874-ee88-4172-83bc-f7a7b3f7f756",
+   "label": "Membership",
+   "type": "concept",
+   "detail": "Class (derived, DRAFT): Insurance membership years"
+  },
+  {
+   "id": "t:hi.hospital.memberships",
+   "label": "memberships",
+   "type": "table",
+   "detail": "hi.hospital.memberships"
+  },
+  {
+   "id": "pages/2f4e0d9f-c7dc-4913-a738-95763c68b821",
+   "label": "R1",
+   "type": "rule",
+   "detail": "Annual coverage ceiling per family (R1) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/e7491493-b531-4a36-864c-c33d0820af09",
+   "label": "R2",
+   "type": "rule",
+   "detail": "Yearly contribution amount (R2) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/62894352-6c00-4ec8-a5a2-47d22fd3499b",
+   "label": "R3",
+   "type": "rule",
+   "detail": "Government-paid contribution, subsidy categories (R3) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/70386986-aae6-4f3c-9929-06fba53177d3",
+   "label": "R4",
+   "type": "rule",
+   "detail": "10% renewal discount: no benefit used, renewed on time (R4) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/360ec41d-95cf-408a-af89-7eb5f0266c50",
+   "label": "R5",
+   "type": "rule",
+   "detail": "Referral rule: direct non-emergency claims (R5) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/ef2065ee-eede-4d04-b468-eb6caf0284b1",
+   "label": "R6",
+   "type": "rule",
+   "detail": "Membership year: one year from activation (R6) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/e5eaa5d1-4d22-410e-a8c7-e10e7024d7d4",
+   "label": "R7",
+   "type": "rule",
+   "detail": "Claims paid within 15 days of evaluation (R7) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/508d283e-f720-4426-b09c-93b826cecea3",
+   "label": "R8",
+   "type": "rule",
+   "detail": "Ambulance limit for ultra-poor members (R8) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/f00b3590-4268-42e4-85e1-2eccd1a85b63",
+   "label": "R9",
+   "type": "rule",
+   "detail": "Fiscal year starts Shrawan 1, Bikram Sambat calendar (R9) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/0cf9ea9e-ece1-4654-8f9d-abbaafa0edcc",
+   "label": "test",
+   "type": "rule",
+   "detail": "Test members are never counted (test) (PUBLISHED)\n\n"
+  },
+  {
+   "id": "pages/f90c29dd-0691-46c3-bf90-cc969622a01c",
+   "label": "active",
+   "type": "rule",
+   "detail": "Active insured member on a date (active) (PUBLISHED)\n\n"
+  }
+ ],
+ "edges": [
+  {
+   "source": "pages/2e157836-b315-427b-9af1-97294dd1bca4",
+   "target": "t:hi.hospital.claims",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "pages/21b473b4-0e03-4b1c-a51a-04e499e548a5",
+   "target": "t:hi.hospital.encounters",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "pages/cd40daa4-fbfe-4b39-89cd-b594c5cd92aa",
+   "target": "t:hi.hospital.families",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "pages/0878600d-625b-4665-99fb-a123bf6a4aaa",
+   "target": "t:hi.hospital.members",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "pages/a5aeb874-ee88-4172-83bc-f7a7b3f7f756",
+   "target": "t:hi.hospital.memberships",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "pages/2f4e0d9f-c7dc-4913-a738-95763c68b821",
+   "target": "t:hi.hospital.claims",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/2f4e0d9f-c7dc-4913-a738-95763c68b821",
+   "target": "t:hi.hospital.families",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/e7491493-b531-4a36-864c-c33d0820af09",
+   "target": "t:hi.hospital.memberships",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/62894352-6c00-4ec8-a5a2-47d22fd3499b",
+   "target": "t:hi.hospital.families",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/70386986-aae6-4f3c-9929-06fba53177d3",
+   "target": "t:hi.hospital.memberships",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/360ec41d-95cf-408a-af89-7eb5f0266c50",
+   "target": "t:hi.hospital.encounters",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/ef2065ee-eede-4d04-b468-eb6caf0284b1",
+   "target": "t:hi.hospital.memberships",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/e5eaa5d1-4d22-410e-a8c7-e10e7024d7d4",
+   "target": "t:hi.hospital.claims",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/508d283e-f720-4426-b09c-93b826cecea3",
+   "target": "t:hi.hospital.encounters",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/508d283e-f720-4426-b09c-93b826cecea3",
+   "target": "t:hi.hospital.families",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/f00b3590-4268-42e4-85e1-2eccd1a85b63",
+   "target": "t:hi.hospital.encounters",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/f00b3590-4268-42e4-85e1-2eccd1a85b63",
+   "target": "t:hi.hospital.memberships",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/0cf9ea9e-ece1-4654-8f9d-abbaafa0edcc",
+   "target": "t:hi.hospital.members",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/f90c29dd-0691-46c3-bf90-cc969622a01c",
+   "target": "t:hi.hospital.memberships",
+   "type": "applies_to"
+  },
+  {
+   "source": "pages/2e157836-b315-427b-9af1-97294dd1bca4",
+   "target": "pages/21b473b4-0e03-4b1c-a51a-04e499e548a5",
+   "label": "Claim to Encounter",
+   "type": "relationship"
+  },
+  {
+   "source": "pages/21b473b4-0e03-4b1c-a51a-04e499e548a5",
+   "target": "pages/0878600d-625b-4665-99fb-a123bf6a4aaa",
+   "label": "Encounter to Member",
+   "type": "relationship"
+  },
+  {
+   "source": "pages/21b473b4-0e03-4b1c-a51a-04e499e548a5",
+   "target": "pages/a5aeb874-ee88-4172-83bc-f7a7b3f7f756",
+   "label": "Encounter to Membership",
+   "type": "relationship"
+  },
+  {
+   "source": "pages/0878600d-625b-4665-99fb-a123bf6a4aaa",
+   "target": "pages/cd40daa4-fbfe-4b39-89cd-b594c5cd92aa",
+   "label": "Member to Family",
+   "type": "relationship"
+  },
+  {
+   "source": "pages/a5aeb874-ee88-4172-83bc-f7a7b3f7f756",
+   "target": "pages/cd40daa4-fbfe-4b39-89cd-b594c5cd92aa",
+   "label": "Membership to Family",
+   "type": "relationship"
+  }
+ ]
+}

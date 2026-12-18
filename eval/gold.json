@@ -1,0 +1,71 @@
+{
+  "q1": {
+    "kind": "money",
+    "value": 9697048.0,
+    "rules": [
+      "R9",
+      "test"
+    ]
+  },
+  "q2": {
+    "kind": "count",
+    "value": 208,
+    "rules": [
+      "R7",
+      "R9",
+      "test"
+    ]
+  },
+  "q3": {
+    "kind": "count",
+    "value": 91,
+    "rules": [
+      "R5",
+      "test"
+    ]
+  },
+  "q4": {
+    "kind": "count",
+    "value": 37,
+    "rules": [
+      "R1",
+      "R6",
+      "test"
+    ]
+  },
+  "q5": {
+    "kind": "money",
+    "value": 404250.0,
+    "rules": [
+      "R2",
+      "R3",
+      "R9",
+      "test"
+    ]
+  },
+  "q6": {
+    "kind": "count",
+    "value": 74,
+    "rules": [
+      "R4",
+      "test"
+    ]
+  },
+  "q7": {
+    "kind": "count",
+    "value": 1485,
+    "rules": [
+      "R6",
+      "R9-calendar",
+      "test"
+    ]
+  },
+  "q8": {
+    "kind": "money",
+    "value": 7752.0,
+    "rules": [
+      "R8",
+      "test"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "sql": {
+      "type": "stdio",
+      "command": "D:/Y/gritbricks/angelbricks/ontology-lab/.venv/Scripts/python.exe",
+      "args": [
+        "D:/Y/gritbricks/angelbricks/ontology-lab/eval/sql_mcp.py"
+      ]
+    },
+    "uc": {
+      "type": "http",
+      "url": "http://localhost:8080/api/2.1/unity-catalog/mcp/ontology"
+    }
+  }
+}

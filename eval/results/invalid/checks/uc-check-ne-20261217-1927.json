@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "arm": "uc-check",
+    "tool_arm": "uc",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1927",
+    "correct_runs": 0,
+    "total_runs": 1,
+    "questions_majority_correct": 0
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-check",
+      "qv": 1,
+      "rules": [
+        "R9",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 9761919.0,
+      "sql": "SELECT sum(c.approved_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE c.status='approved' AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01'",
+      "correct": false,
+      "seconds": 23.3,
+      "exit": 0,
+      "text": "FY 2082/83 (encounter_date_bs 2082-04-01 to 2083-03-end) मा उपचार भएका स्वीकृत (status = approved) दाबीको जम्मा रकम रु. ९,७६१,९१९ हो।\n\nANSWER: {\"answer\": 9761919.00, \"sql\": \"SELECT sum(c.approved_amount) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) WHERE c.status='approved' AND e.encounter_date_bs >= '2082-04-01' AND e.encounter_date_bs < '2083-04-01'\"}",
+      "turns": 12,
+      "cost_usd": 0.0643141,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_failed": false,
+      "input_tokens": 77451,
+      "output_tokens": 1292
+    }
+  ]
+}

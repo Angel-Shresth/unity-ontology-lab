@@ -1,0 +1,440 @@
+{
+  "summary": {
+    "arm": "uc-curated",
+    "tool_arm": "uc",
+    "lang": "en",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1932",
+    "correct_runs": 6,
+    "total_runs": 8,
+    "questions_majority_correct": 6
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R9",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 9761919.0,
+      "sql": "select sum(c.approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'",
+      "correct": false,
+      "seconds": 21.6,
+      "exit": 0,
+      "text": "Total approved claim amount for care in FY 2082/83 is Rs 9,761,919.00, across 822 approved claims.\n\nI took FY 2082/83 as BS 2082-04-01 to 2083-03-end, following the fiscal-year rule in the knowledge base. I filtered on the encounter date, since that is the date of care, and counted only claims with status `approved`.\n\nANSWER: {\"answer\": 9761919.00, \"sql\": \"select sum(c.approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'\"}",
+      "turns": 12,
+      "cost_usd": 0.0634584,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_search",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"approved claim amount\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"fiscal year\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/00d51c78-fbff-49d1-a758-e6705c4d8e76\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"claim\", \"max_results\": 10}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.encounters\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/28d264c2-cdcd-4902-8779-0bdf1e15be0f\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/2e157836-b315-427b-9af1-97294dd1bca4\"}",
+        "mcp__sql__run_sql {\"query\": \"select status, count(*), sum(approved_amount), min(approved_amount) from hi.hospital.claims group by 1\"}",
+        "mcp__sql__run_sql {\"query\": \"select min(encounter_date_bs), max(encounter_date_bs), count(*), count(distinct encounter_id) from hi.hospital.encounters\"}",
+        "mcp__sql__run_sql {\"query\": \"select sum(c.approved_amount), count(*), count(distinct c.claim_id) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_dat"
+      ],
+      "tool_failed": false,
+      "input_tokens": 64180,
+      "output_tokens": 1348
+    },
+    {
+      "id": "q2",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R7",
+        "R9",
+        "test"
+      ],
+      "gold": 208,
+      "answer": 208.0,
+      "sql": "select count(*) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs <= '2083-03-32' and c.paid_date is not null and c.paid_date > c.evaluated_date + 15",
+      "correct": true,
+      "seconds": 24.3,
+      "exit": 0,
+      "text": "208 claims for care in FY 2082/83 were paid late.\n\n- **Fiscal year:** FY 2082/83 runs from 2082-04-01 to 2083-03-end BS. I filtered on `encounters.encounter_date_bs`, so a claim counts by the date of the care, not the payment date.\n- **Late:** the hospital's rule (R7) says a claim must be paid within 15 days of evaluation. I counted claims with `paid_date` more than 15 days after `evaluated_date`.\n- **Not counted:** claims with no `paid_date` are excluded, because they haven't been paid yet.\n\nANSWER: {\"answer\": 208, \"sql\": \"select count(*) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs <= '2083-03-32' and c.paid_date is not null and c.paid_date > c.evaluated_date + 15\"}",
+      "turns": 11,
+      "cost_usd": 0.0532717,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"paid late\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"fiscal year\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"claims for care\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/0288ff3c-ee21-4c3e-82df-f02d28bc4bcf\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/00d51c78-fbff-49d1-a758-e6705c4d8e76\"}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.encounters\"}",
+        "mcp__sql__run_sql {\"query\": \"select status, count(*), min(paid_date), count(evaluated_date) from hi.hospital.claims group by 1\"}",
+        "mcp__sql__run_sql {\"query\": \"select count(*) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs <= '2083-03-32' and c.paid_date",
+        "mcp__sql__run_sql {\"query\": \"select min(encounter_date_bs), max(encounter_date_bs), count(*), count(distinct encounter_id) from hi.hospital.encounters\"}"
+      ],
+      "tool_failed": false,
+      "input_tokens": 63096,
+      "output_tokens": 1313
+    },
+    {
+      "id": "q3",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R5",
+        "test"
+      ],
+      "gold": 91,
+      "answer": 91.0,
+      "sql": "select count(*) from hi.hospital.claims c join hi.hospital.encounters e on e.encounter_id=c.encounter_id where c.status='approved' and e.entry_route='direct' and not e.is_emergency",
+      "correct": true,
+      "seconds": 20.5,
+      "exit": 0,
+      "text": "91 approved claims broke the referral rule (R5). These are approved claims for encounters with `entry_route = 'direct'` and `is_emergency = false`. `encounter_id` is unique in `encounters`, so the join doesn't double count.\n\nANSWER: {\"answer\": 91, \"sql\": \"select count(*) from hi.hospital.claims c join hi.hospital.encounters e on e.encounter_id=c.encounter_id where c.status='approved' and e.entry_route='direct' and not e.is_emergency\"}",
+      "turns": 9,
+      "cost_usd": 0.04692970000000001,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"referral rule\", \"user_question\": \"How many approved claims broke the referral rule?\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"approved claim\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/b7e912a8-ee24-4f12-84e7-bf5af661c4dd\"}",
+        "mcp__sql__run_sql {\"query\": \"select entry_route, is_emergency, count(*) from hi.hospital.encounters group by all\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"select status, count(*) from hi.hospital.claims group by all\"}",
+        "mcp__sql__run_sql {\"query\": \"select count(*) from hi.hospital.claims c join hi.hospital.encounters e on e.encounter_id=c.encounter_id where c.status='approved' and e.entry_route='direct' and not e.is_emergency\"}",
+        "mcp__sql__run_sql {\"query\": \"select count(*) total, count(distinct encounter_id) d from hi.hospital.encounters\"}"
+      ],
+      "tool_failed": false,
+      "input_tokens": 83458,
+      "output_tokens": 998
+    },
+    {
+      "id": "q4",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R1",
+        "R6",
+        "test"
+      ],
+      "gold": 37,
+      "answer": 37.0,
+      "sql": "with u as (select m.family_id, m.membership_id, sum(c.approved_amount) used, sum(case when c.status='approved' then c.approved_amount else 0 end) used_appr from hi.hospital.memberships m join hi.hospital.encounters e on e.membership_id=m.membership_id join hi.hospital.claims c on c.encounter_id=e.encounter_id group by 1,2), f as (select family_id, least(200000, 100000+20000*greatest(family_size-5,0)) cap from hi.hospital.families) select count(distinct case when used>cap then u.family_id end) all_status, count(distinct case when used_appr>cap then u.family_id end) appr from u join f using(family_id)",
+      "correct": true,
+      "seconds": 21.8,
+      "exit": 0,
+      "text": "Checked usage per membership year, using approved claims against each family's ceiling. The ceiling is NPR 1,00,000 for up to 5 members, plus NPR 20,000 per extra member, capped at NPR 2,00,000. The count is the same whether or not pending and rejected claims are included.\n\n37 families went over their ceiling in at least one membership year.\n\nANSWER: {\"answer\": 37, \"sql\": \"with u as (select m.family_id, m.membership_id, sum(c.approved_amount) used, sum(case when c.status='approved' then c.approved_amount else 0 end) used_appr from hi.hospital.memberships m join hi.hospital.encounters e on e.membership_id=m.membership_id join hi.hospital.claims c on c.encounter_id=e.encounter_id group by 1,2), f as (select family_id, least(200000, 100000+20000*greatest(family_size-5,0)) cap from hi.hospital.families) select count(distinct case when used>cap then u.family_id end) all_status, count(distinct case when used_appr>cap then u.family_id end) appr from u join f using(family_id)\"}",
+      "turns": 12,
+      "cost_usd": 0.059166300000000005,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__uc__ontology_search",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"annual coverage ceiling\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"membership year\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/8c1fd337-571a-40e2-8292-ceddfcb348a3\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/58cd137a-7ec0-4ffa-9e84-1d2795f104a3\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.memberships\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.families\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.encounters\"}",
+        "mcp__sql__run_sql {\"query\": \"select status, count(*), sum(approved_amount is null) from hi.hospital.claims group by 1\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"claim status\"}",
+        "mcp__sql__run_sql {\"query\": \"with u as (select m.family_id, m.membership_id, sum(c.approved_amount) used, sum(case when c.status='approved' then c.approved_amount else 0 end) used_appr from hi.hospital.memberships m jo"
+      ],
+      "tool_failed": false,
+      "input_tokens": 77871,
+      "output_tokens": 1494
+    },
+    {
+      "id": "q5",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R2",
+        "R3",
+        "R9",
+        "test"
+      ],
+      "gold": 404250.0,
+      "answer": 406000.0,
+      "sql": "select sum(m.contribution_amount * case f.subsidy_category when 'fchv' then 0.5 when 'general' then 0 else 1 end) as gov from hi.hospital.memberships m join hi.hospital.families f using(family_id) where m.activation_date between DATE '2025-07-17' and DATE '2026-07-16'",
+      "correct": false,
+      "seconds": 19.9,
+      "exit": 0,
+      "text": "Government paid NPR 406,000.00 of the contribution for memberships activated in FY 2082/83. I counted activation dates from 2025-07-17 to 2026-07-16 AD. The subsidy share comes from each family's `subsidy_category`:\n- 100% for ultra_poor, severe_disability, hiv_leprosy_mdrtb and senior_70.\n- 50% for fchv.\n- 0% for general.\n\nANSWER: {\"answer\": 406000.00, \"sql\": \"select sum(m.contribution_amount * case f.subsidy_category when 'fchv' then 0.5 when 'general' then 0 else 1 end) as gov from hi.hospital.memberships m join hi.hospital.families f using(family_id) where m.activation_date between DATE '2025-07-17' and DATE '2026-07-16'\"}",
+      "turns": 11,
+      "cost_usd": 0.053745,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"government contribution\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"fiscal year\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"membership activated\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/c44680e2-57d1-4ca4-8c13-2389f0f3f80c\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/00d51c78-fbff-49d1-a758-e6705c4d8e76\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/58cd137a-7ec0-4ffa-9e84-1d2795f104a3\"}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.memberships\"}",
+        "mcp__sql__run_sql {\"query\": \"DESCRIBE hi.hospital.families\"}",
+        "mcp__sql__run_sql {\"query\": \"select subsidy_category, count(*) from hi.hospital.families group by 1\"}",
+        "mcp__sql__run_sql {\"query\": \"select sum(m.contribution_amount * case f.subsidy_category when 'fchv' then 0.5 when 'general' then 0 else 1 end) as gov from hi.hospital.memberships m join hi.hospital.families f using(fam"
+      ],
+      "tool_failed": false,
+      "input_tokens": 64265,
+      "output_tokens": 1229
+    },
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 2,
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": 74.0,
+      "sql": "with used as (select e.membership_id, max(case when c.status='approved' then 1 else 0 end) appr from hi.hospital.encounters e join hi.hospital.claims c on c.encounter_id=e.encounter_id group by 1) select count(*) from hi.hospital.memberships m left join used u on u.membership_id=m.membership_id where m.expiry_date <= DATE '2026-11-30' and m.renewal_applied_date is not null and m.renewal_applied_date <= m.expiry_date - INTERVAL 30 DAY and coalesce(u.appr,0)=0",
+      "correct": true,
+      "seconds": 27.0,
+      "exit": 0,
+      "text": "74 membership years earned the 10% renewal discount.\n\nI counted a year if it ended on or before 2026-11-30 (2083-08-14 BS) and the renewal was applied at least 30 days before expiry. It also had to have no approved claim.\n\n\"Benefit used\" isn't defined precisely in the knowledge base. I read it as an approved claim, since only those pay out money. If a rejected or pending claim also counts as benefit used, the count drops to 65.\n\nANSWER: {\"answer\": 74, \"sql\": \"with used as (select e.membership_id, max(case when c.status='approved' then 1 else 0 end) appr from hi.hospital.encounters e join hi.hospital.claims c on c.encounter_id=e.encounter_id group by 1) select count(*) from hi.hospital.memberships m left join used u on u.membership_id=m.membership_id where m.expiry_date <= DATE '2026-11-30' and m.renewal_applied_date is not null and m.renewal_applied_date <= m.expiry_date - INTERVAL 30 DAY and coalesce(u.appr,0)=0\"}",
+      "turns": 12,
+      "cost_usd": 0.0668059,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__uc__ontology_search",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"membership year discount\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"renewal discount\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/36529e43-dd62-4d80-87af-35e3163ec6d3\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.memberships\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"benefit used\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.encounters\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"claim\", \"max_results\": 10}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/28d264c2-cdcd-4902-8779-0bdf1e15be0f\"}",
+        "mcp__sql__run_sql {\"query\": \"select status, count(*), sum(approved_amount>0), sum(claimed_amount>0) from hi.hospital.claims group by 1\"}",
+        "mcp__sql__run_sql {\"query\": \"with used as (select e.membership_id, max(case when c.status='approved' then 1 else 0 end) appr, count(c.claim_id) anyc from hi.hospital.encounters e join hi.hospital.claims c on c.encounte"
+      ],
+      "tool_failed": false,
+      "input_tokens": 89416,
+      "output_tokens": 2011
+    },
+    {
+      "id": "q7",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R6",
+        "R9-calendar",
+        "test"
+      ],
+      "gold": 1485,
+      "answer": 1485.0,
+      "sql": "select count(distinct m.member_id) from hi.hospital.members m join hi.hospital.memberships s on s.family_id=m.family_id where DATE '2026-11-17' between s.activation_date and s.expiry_date and not coalesce(m.is_test,false) and m.family_id not in (select family_id from hi.hospital.members where is_test)",
+      "correct": true,
+      "seconds": 26.2,
+      "exit": 0,
+      "text": "1485 insured members were active on 2083-08-01 BS (2026-11-17 AD).\n\n- A member counts as active if their family has a membership whose activation and expiry dates cover that date.\n- Test members and their families are excluded, per hospital policy.\n- I took 2083-08-01 BS as 2026-11-17 AD by counting back from today (2026-11-30 = 2083-08-14 BS). I didn't use a calendar conversion table.\n\nANSWER: {\"answer\": 1485, \"sql\": \"select count(distinct m.member_id) from hi.hospital.members m join hi.hospital.memberships s on s.family_id=m.family_id where DATE '2026-11-17' between s.activation_date and s.expiry_date and not coalesce(m.is_test,false) and m.family_id not in (select family_id from hi.hospital.members where is_test)\"}",
+      "turns": 10,
+      "cost_usd": 0.0552389,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"active member\", \"user_question\": \"How many insured members were active on a date?\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"BS date\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/50b03290-20e5-4424-8700-6220bde611c2\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.memberships\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.members\"}",
+        "mcp__sql__run_sql {\"query\": \"select * from hi.hospital.memberships limit 5\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"test\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/186d13a2-e245-4cdf-aee1-74ea5c42db5a\"}",
+        "mcp__sql__run_sql {\"query\": \"select count(distinct m.member_id) from hi.hospital.members m join hi.hospital.memberships s on s.family_id=m.family_id where DATE '2026-11-17' between s.activation_date and s.expiry_date a"
+      ],
+      "tool_failed": false,
+      "input_tokens": 87497,
+      "output_tokens": 1302
+    },
+    {
+      "id": "q8",
+      "run": 1,
+      "lang": "en",
+      "arm": "uc-curated",
+      "qv": 1,
+      "rules": [
+        "R8",
+        "test"
+      ],
+      "gold": 7752.0,
+      "answer": 7752.0,
+      "sql": "select sum(greatest(approved_amount - least(2000, claimed_amount), 0)) as overpaid from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) join hi.hospital.members m using(member_id) join hi.hospital.families f on f.family_id=m.family_id where visit_type='AMBULANCE' and status='approved' and subsidy_category='ultra_poor'",
+      "correct": true,
+      "seconds": 23.4,
+      "exit": 0,
+      "text": "Overpaid total: NPR 7,752.00.\n\nRule R8 caps ambulance payment for ultra-poor members at NPR 2,000, or the cost if lower. The data has 8 approved ambulance claims for ultra-poor families. Five of them were approved above the cap, and the overpayment is the amount above NPR 2,000 on each.\n\nANSWER: {\"answer\": 7752.00, \"sql\": \"select sum(greatest(approved_amount - least(2000, claimed_amount), 0)) as overpaid from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) join hi.hospital.members m using(member_id) join hi.hospital.families f on f.family_id=m.family_id where visit_type='AMBULANCE' and status='approved' and subsidy_category='ultra_poor'\"}",
+      "turns": 13,
+      "cost_usd": 0.07053680000000001,
+      "is_error": false,
+      "mcp_status": {
+        "sql": "connected",
+        "uc": "connected"
+      },
+      "tools_used": [
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_search",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__uc__ontology_get_asset_info",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql",
+        "mcp__sql__run_sql"
+      ],
+      "tool_calls": [
+        "mcp__uc__ontology_search {\"search_query\": \"overpaid\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"ultra-poor\"}",
+        "mcp__uc__ontology_search {\"search_query\": \"ambulance claim\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/039a712c-bccd-47e8-bb5f-1702cbd4e6a0\"}",
+        "mcp__uc__ontology_get_asset_info {\"asset_type\": \"knowledge_page\", \"asset_id\": \"pages/c44680e2-57d1-4ca4-8c13-2389f0f3f80c\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.claims\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.encounters\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.families\"}",
+        "mcp__sql__run_sql {\"query\": \"describe hi.hospital.members\"}",
+        "mcp__sql__run_sql {\"query\": \"select visit_type, is_emergency, status, subsidy_category, count(*) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) join hi.hospital.members m using(member_id) j",
+        "mcp__sql__run_sql {\"query\": \"select c.claim_id, claimed_amount, approved_amount, m.is_test, paid_date from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) join hi.hospital.members m using(member_",
+        "mcp__sql__run_sql {\"query\": \"select sum(greatest(approved_amount - least(2000, claimed_amount), 0)) as overpaid from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) join hi.hospital.members m usi"
+      ],
+      "tool_failed": false,
+      "input_tokens": 97540,
+      "output_tokens": 1701
+    }
+  ]
+}

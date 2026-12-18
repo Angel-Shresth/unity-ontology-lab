@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ontology-lab dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="data.js"></script>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --line: #e4e4e0;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+    --good: #0aac23; --critical: #dc3c3d; --neutral: #9c9c9c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-0: #111111; --surface-1: #191919; --line: #2e2e2e;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    }
+  }
+  :root[data-theme="dark"] .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --line: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .viz-root { font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+    background: var(--surface-0); color: var(--text-primary); min-height: 100vh; padding: 24px 32px 48px; }
+  .ne { font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  .sub { color: var(--text-secondary); font-size: 14px; }
+  .controls { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  button, select { font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface-1);
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--text-primary); font-weight: 600; }
+  nav { display: flex; gap: 4px; margin: 20px 0 16px; border-bottom: 1px solid var(--line); }
+  nav button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 14px; }
+  nav button[aria-selected="true"] { border-bottom-color: var(--text-primary); font-weight: 600; }
+  section[hidden] { display: none; }
+  .tiles { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 190px; }
+  .tile .k { font-size: 12px; color: var(--text-secondary); }
+  .tile .v { font-size: 30px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .tile .v small { font-size: 15px; color: var(--text-secondary); font-weight: 500; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; background: var(--surface-1);
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 13px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  th { font-weight: 600; color: var(--text-secondary); font-size: 12px; background: var(--surface-0); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .cell { display: inline-flex; gap: 6px; align-items: center; cursor: default; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 7px;
+    border-radius: 999px; border: 1px solid currentColor; }
+  .ok { color: var(--good); } .bad { color: var(--critical); } .na { color: var(--neutral); }
+  .val { color: var(--text-primary); }
+  .rules-chip { display: inline-block; font-size: 11px; color: var(--text-secondary); border: 1px solid var(--line);
+    border-radius: 6px; padding: 0 5px; margin: 1px 2px 0 0; }
+  .note { color: var(--text-secondary); font-size: 13px; margin: 10px 0 0; max-width: 900px; }
+  #tip { position: fixed; pointer-events: none; z-index: 10; max-width: 520px; background: var(--surface-1);
+    color: var(--text-primary); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,.18); display: none; white-space: pre-wrap; }
+  #tip code { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--text-secondary); }
+  .graph-wrap { display: grid; grid-template-columns: 1fr 260px; gap: 16px; }
+  #cy { height: 620px; background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; }
+  .legend { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 13px; }
+  .legend div { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .sw.round { border-radius: 50%; }
+  #detail { margin-top: 14px; color: var(--text-secondary); font-size: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>Does the agent know what your words mean?</h1>
+    <span class="sub">ontology-lab · fictional Nepali hospital · Databricks / NVIDIA / Snowflake</span>
+    <div class="controls">
+      <span class="sub">Question text</span>
+      <button id="lang-en" aria-pressed="true">English</button>
+      <button id="lang-ne" aria-pressed="false" class="ne">नेपाली</button>
+      <button id="theme">Dark / light</button>
+    </div>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" aria-selected="true" data-tab="score">Scoreboard</button>
+    <button role="tab" aria-selected="false" data-tab="rules">Rules missed</button>
+    <button role="tab" aria-selected="false" data-tab="graphs">Ontology graphs</button>
+  </nav>
+
+  <section id="score">
+    <div class="tiles" id="tiles"></div>
+    <table id="score-table"></table>
+    <p class="note">Each cell: ✓ correct / ✗ wrong, then the agent's answer. Hover a cell for the rule it missed and the
+      SQL it ran. One run per question so far (final numbers use 3 runs, majority).</p>
+  </section>
+
+  <section id="rules" hidden>
+    <table id="rules-table"></table>
+    <p class="note">Which rule caused each wrong answer, per setup, read from the agent's own SQL (eval/diagnoses.toml).
+      "Not flagged" = not identified as a cause of a wrong answer (it may still have been ignored where it made no
+      difference). "Needed by" = questions whose correct answer depends on the rule.</p>
+  </section>
+
+  <section id="graphs" hidden>
+    <div class="controls" style="margin: 0 0 12px; justify-content: flex-start;">
+      <span class="sub">Graph</span><select id="graph-pick"></select>
+    </div>
+    <div class="graph-wrap">
+      <div id="cy" role="img" aria-label="Ontology graph"></div>
+      <div class="legend">
+        <div><span class="sw" style="background: var(--series-1)"></span> Table</div>
+        <div><span class="sw round" style="background: var(--series-2)"></span> Rule (written by people)</div>
+        <div><span class="sw round" style="background: var(--series-3)"></span> Class / entity (derived or generated)</div>
+        <div style="margin-top:10px; color: var(--text-secondary); font-size:12px">Solid line: join or relationship; "maps to" links a class to its table.<br>Dashed: rule applies to table.</div>
+        <div id="detail">Click a node for details.</div>
+        <p class="note">Platform graphs appear here after Phases C (Databricks), D (NVIDIA), E (Snowflake): each exported and
+          converted to the same nodes + edges format, drawn the same way.</p>
+      </div>
+    </div>
+  </section>
+  <div id="tip"></div>
+</div>
+
+<script>
+const D = window.LAB, $ = s => document.querySelector(s);
+let lang = "en";
+const fmt = (v, kind) => v == null ? "—" : kind === "money"
+  ? Number(v).toLocaleString("en-IN", {maximumFractionDigits: 2}) : Number(v).toLocaleString("en-IN");
+const setLabel = r => `${D.arm_label[r.summary.arm] || r.summary.arm} · ${r.summary.lang === "ne" ? "नेपाली" : "English"}`;
+const esc = s => String(s ?? "").replace(/\*\*/g, "").replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+
+function tiles() {
+  $("#tiles").innerHTML = D.results.map(r => `<div class="tile"><div class="k">${esc(setLabel(r))}</div>
+    <div class="v">${r.summary.questions_majority_correct}<small> / ${D.questions.length} correct</small></div></div>`).join("");
+}
+
+function scoreTable() {
+  const head = `<tr><th>Question</th><th>Rules needed</th><th style="text-align:right">Correct answer</th>${
+    D.results.map(r => `<th>${esc(setLabel(r))}</th>`).join("")}</tr>`;
+  const rows = D.questions.map(q => {
+    const cells = D.results.map(r => {
+      const rec = r.records.find(x => x.id === q.id && x.run === 1);
+      if (!rec) return `<td><span class="na">not run</span></td>`;
+      const dg = D.diagnoses[`${rec.file}/${q.id}`];
+      const tip = (rec.correct ? "Correct." : `Missed: ${dg ? dg.missed.join(", ") : "not diagnosed yet"}\n${dg ? dg.note : ""}`)
+        + `\n\nturns: ${rec.turns ?? "?"} · ${rec.seconds}s\n\nSQL:\n${rec.sql || "(none)"}`;
+      return `<td><span class="cell" data-tip="${esc(tip).replace(/"/g, "&quot;")}">
+        <span class="badge ${rec.correct ? "ok" : "bad"}">${rec.correct ? "✓ right" : "✗ wrong"}</span>
+        <span class="val">${fmt(rec.answer, q.kind)}</span></span></td>`;
+    }).join("");
+    return `<tr><td><b>${q.id}</b> <span class="${lang === "ne" ? "ne" : ""}">${esc(q["question_" + lang])}</span></td>
+      <td>${q.rules.map(x => `<span class="rules-chip">${x}</span>`).join("")}</td>
+      <td class="num">${fmt(D.gold[q.id].value, q.kind)}</td>${cells}</tr>`;
+  }).join("");
+  $("#score-table").innerHTML = head + rows;
+}
+
+function rulesTable() {
+  const head = `<tr><th>Rule</th><th>What it says</th><th>Source</th><th>Needed by</th>${
+    D.results.map(r => `<th>${esc(setLabel(r))}</th>`).join("")}</tr>`;
+  const rows = D.rules.map(rule => {
+    const needed = D.questions.filter(q => q.rules.some(x => x === rule.id || x.startsWith(rule.id + "-"))).map(q => q.id);
+    const cells = D.results.map(r => {
+      const missed = D.questions.filter(q => { const rec = r.records.find(x => x.id === q.id && x.run === 1);
+        return rec && (D.diagnoses[`${rec.file}/${q.id}`]?.missed || []).includes(rule.id); }).map(q => q.id);
+      return `<td>${missed.length ? `<span class="badge bad">✗ missed in ${missed.join(", ")}</span>`
+        : needed.length ? `<span class="badge ok">✓ not flagged</span>` : `<span class="na">—</span>`}</td>`;
+    }).join("");
+    return `<tr><td><b>${rule.id}</b></td><td>${esc(lang === "ne" ? rule.ne : rule.en)}</td>
+      <td class="sub">${esc(rule.source)}</td><td>${needed.join(", ") || "—"}</td>${cells}</tr>`;
+  }).join("");
+  $("#rules-table").innerHTML = head + rows;
+}
+
+let cy;
+function drawGraph(key) {
+  const g = D.graphs[key], css = getComputedStyle($(".viz-root")), v = n => css.getPropertyValue(n).trim();
+  const color = t => t === "table" ? v("--series-1") : t === "rule" ? v("--series-2") : v("--series-3");
+  cy && cy.destroy();
+  cy = cytoscape({
+    container: $("#cy"),
+    elements: [...g.nodes.map(n => ({data: {...n, color: color(n.type)}})),
+               ...g.edges.map((e, i) => ({data: {id: "e" + i, ...e}}))],
+    style: [
+      {selector: "node", style: {"background-color": "data(color)", label: "data(label)", color: v("--text-primary"),
+        "font-family": "Plus Jakarta Sans, Segoe UI, sans-serif", "font-size": 12, "text-valign": "bottom", "text-margin-y": 5,
+        "text-background-color": v("--surface-1"), "text-background-opacity": 0.9, "text-background-padding": 2,
+        width: 18, height: 18, "border-width": 2, "border-color": v("--surface-1")}},
+      {selector: 'node[type = "table"]', style: {shape: "round-rectangle", width: 34, height: 22, "font-weight": 600}},
+      {selector: "edge", style: {width: 2, "line-color": v("--line"), "curve-style": "bezier",
+        "target-arrow-shape": "triangle", "target-arrow-color": v("--line"), "arrow-scale": .8}},
+      {selector: 'edge[type = "applies_to"]', style: {"line-style": "dashed"}},
+      {selector: "node:selected", style: {"border-color": v("--text-primary")}},
+    ],
+    layout: {name: "cose", animate: false, randomize: false, nodeRepulsion: 60000, idealEdgeLength: 150,
+      nodeOverlap: 40, gravity: 0.6, numIter: 2500, padding: 40},
+  });
+  cy.on("tap", "node", e => { const d = e.target.data();
+    $("#detail").textContent = `${d.label} (${d.type})${d.detail ? "\n\n" + d.detail : ""}`; });
+}
+
+function graphs() {
+  const pick = $("#graph-pick");
+  pick.innerHTML = Object.entries(D.graphs).map(([k, g]) => `<option value="${k}">${esc(g.title || k)}</option>`).join("");
+  pick.onchange = () => drawGraph(pick.value);
+}
+
+function render() { tiles(); scoreTable(); rulesTable(); }
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+  if (b.dataset.tab === "graphs") drawGraph($("#graph-pick").value);
+});
+["en", "ne"].forEach(l => $("#lang-" + l).onclick = () => { lang = l;
+  $("#lang-en").setAttribute("aria-pressed", l === "en"); $("#lang-ne").setAttribute("aria-pressed", l === "ne"); render(); });
+$("#theme").onclick = () => { const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark"; if (!$("#graphs").hidden) drawGraph($("#graph-pick").value); };
+const tip = $("#tip");
+document.addEventListener("mouseover", e => { const c = e.target.closest("[data-tip]");
+  if (!c) return tip.style.display = "none"; tip.textContent = c.dataset.tip; tip.style.display = "block"; });
+document.addEventListener("mousemove", e => { if (tip.style.display !== "block") return;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + "px"; tip.style.top = y + "px"; });
+
+graphs(); render();
+// #tab or #graphs:<graph key> (e.g. #graphs:databricks) opens a tab, and for graphs a chosen graph.
+const [start, sub] = location.hash.slice(1).split(":");
+if (sub && D.graphs[sub]) $("#graph-pick").value = sub;
+if (start) document.querySelector(`nav button[data-tab="${start}"]`)?.click();
+</script>
+</body>
+</html>

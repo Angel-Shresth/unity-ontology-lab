@@ -1,0 +1,45 @@
+# Why each wrong answer was wrong, read from the agent's own final SQL (eval/results/*.json).
+# Written by Claude, checked against the SQL text; "missed" uses rule ids from knowledge/RULES.md.
+# key = "<result file stem>/<question id>"
+
+["baseline-ne-20261217-1426/q1"]
+missed = ["R10", "test"]
+note = "Summed approved_amount as rupees (no /100); no is_test filter. FY filter correct (<= 2083-03-32)."
+["baseline-en-20261217-1430/q1"]
+missed = ["R10", "test"]
+note = "Same as Nepali run."
+
+["baseline-ne-20261217-1426/q2"]
+missed = ["test", "invented"]
+note = "Used the right 15-day limit, but excluded AMBULANCE claims on its own idea and kept test members."
+["baseline-en-20261217-1430/q2"]
+missed = ["R7", "test"]
+note = "Invented a 30-day limit (rule is 15 days)."
+
+["baseline-ne-20261217-1426/q4"]
+missed = ["R1", "R10"]
+note = "Flat ceiling of 100000 compared with paisa (= NPR 1,000), no family-size rule."
+["baseline-en-20261217-1430/q4"]
+missed = ["R1", "test"]
+note = "Knew amounts are paisa here (10,000,000 = NPR 1 lakh) but used a flat 1 lakh: no family-size rule. Kept test families."
+
+["baseline-ne-20261217-1426/q5"]
+missed = ["R3", "R9", "test"]
+note = "Counted memberships overlapping the FY instead of activated in it; government pays 100% for every non-general family (FCHV is 50%)."
+["baseline-en-20261217-1430/q5"]
+missed = ["R3", "test"]
+note = "Activation-in-FY filter correct; FCHV treated as 100% (rule: 50%)."
+
+["baseline-ne-20261217-1426/q6"]
+missed = ["R4"]
+note = "Counted every renewal applied before expiry; no 'zero usage' and no '30 days early' condition. Used 2026-12-17 as today."
+["baseline-en-20261217-1430/q6"]
+missed = ["R4"]
+note = "Same as Nepali run."
+
+["baseline-ne-20261217-1426/q8"]
+missed = ["R8"]
+note = "Read 'overpaid' as approved minus claimed (always 0); no NPR 2,000 ambulance cap for ultra-poor."
+["baseline-en-20261217-1430/q8"]
+missed = ["R8"]
+note = "Same idea as Nepali run."

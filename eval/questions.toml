@@ -1,0 +1,122 @@
+# Our questions. Reporting date: 2026-11-30 (2083-08-14 BS). Tables: hi.hospital.<table>.
+# The agent sees question_ne or question_en only. gold_sql runs in DuckDB over data/out/*.parquet
+# (views: families, members, memberships, encounters, claims). Test members are always excluded.
+# rules = which business rules a correct answer needs (see knowledge/RULES.md).
+
+[[question]]
+id = "q1"
+kind = "money"
+rules = ["R9", "test"]
+question_en = "What was the total approved claim amount, in rupees, for care given in fiscal year 2082/83?"
+question_ne = "आर्थिक वर्ष २०८२/८३ मा दिइएको उपचारको स्वीकृत दाबी रकम जम्मा कति रुपैयाँ हो?"
+gold_sql = """
+select round(sum(c.approved_amount), 2)
+from claims c join encounters e using (encounter_id) join members m using (member_id)
+where not m.is_test and c.status = 'approved'
+  and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'
+"""
+
+[[question]]
+id = "q2"
+kind = "count"
+rules = ["R7", "R9", "test"]
+question_en = "How many claims for care in fiscal year 2082/83 were paid late?"
+question_ne = "आर्थिक वर्ष २०८२/८३ को उपचारका कति दाबीको भुक्तानी ढिलो भयो?"
+gold_sql = """
+select count(*)
+from claims c join encounters e using (encounter_id) join members m using (member_id)
+where not m.is_test and c.paid_date is not null and c.paid_date > c.evaluated_date + interval 15 day
+  and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'
+"""
+
+[[question]]
+id = "q3"
+kind = "count"
+rules = ["R5", "test"]
+question_en = "How many approved claims broke the referral rule?"
+question_ne = "प्रेषण नियम उल्लङ्घन गरेका कति दाबी स्वीकृत भए?"
+gold_sql = """
+select count(*)
+from claims c join encounters e using (encounter_id) join members m using (member_id)
+where not m.is_test and c.status = 'approved'
+  and e.entry_route = 'direct' and not e.is_emergency
+"""
+
+[[question]]
+id = "q4"
+kind = "count"
+rules = ["R1", "R6", "test"]
+question_en = "How many families went over their annual coverage ceiling in at least one membership year?"
+question_ne = "कम्तीमा एक बीमा वर्षमा कति परिवारले वार्षिक सुविधा सीमा नाघे?"
+gold_sql = """
+with used as (
+  select ms.family_id, ms.membership_id, sum(c.approved_amount) amt
+  from claims c join encounters e using (encounter_id) join memberships ms using (membership_id)
+  where c.status = 'approved' group by all)
+select count(distinct u.family_id)
+from used u join families f using (family_id)
+where f.family_id not in (select family_id from members where is_test)
+  and u.amt > least(100000 + greatest(f.family_size - 5, 0) * 20000, 200000)
+"""
+
+[[question]]
+id = "q5"
+kind = "money"
+rules = ["R2", "R3", "R9", "test"]
+question_en = "How much of the insurance contribution did the government pay, in rupees, for memberships activated in fiscal year 2082/83?"
+question_ne = "आर्थिक वर्ष २०८२/८३ मा सक्रिय भएका बीमाको योगदान रकममध्ये सरकारले कति रुपैयाँ तिर्यो?"
+gold_sql = """
+select round(sum(ms.contribution_amount * case f.subsidy_category
+         when 'general' then 0 when 'fchv' then 0.5 else 1 end), 2)
+from memberships ms join families f using (family_id)
+where f.family_id not in (select family_id from members where is_test)
+  and ms.activation_date >= date '2025-07-17' and ms.activation_date < date '2026-07-17'
+"""
+
+[[question]]
+id = "q6"
+kind = "count"
+rules = ["R4", "test"]
+# version 2 (2026-12-17): v1 said "completed membership years"; a year ending on the cutoff day (2 rows) was
+# ambiguous (agent: < cutoff = 72, gold: <= cutoff = 74). Cutoff now explicit; gold unchanged. v1 answers not scored.
+version = 2
+question_en = "How many membership years that ended on or before 2083-08-14 BS earned the 10% contribution discount on renewal?"
+question_ne = "२०८३ मंसिर १४ गते वा सोभन्दा अघि सकिएका कति बीमा वर्षले नवीकरणमा १०% योगदान छुट पाउने भए?"
+gold_sql = """
+select count(*)
+from memberships ms
+where ms.family_id not in (select family_id from members where is_test)
+  and ms.expiry_date <= date '2026-11-30'
+  and ms.renewal_applied_date is not null
+  and ms.renewal_applied_date <= ms.expiry_date - interval 30 day
+  and coalesce((select sum(c.approved_amount) from claims c join encounters e using (encounter_id)
+                where e.membership_id = ms.membership_id and c.status = 'approved'), 0) = 0
+"""
+
+[[question]]
+id = "q7"
+kind = "count"
+rules = ["R6", "R9-calendar", "test"]
+question_en = "How many insured members were active on 2083-08-01 BS?"
+question_ne = "२०८३ मंसिर १ गते कति बीमित सदस्य सक्रिय थिए?"
+# 2083-08-01 BS converted with nepali-datetime in gold.py ({D_2083_08_01})
+gold_sql = """
+select count(*)
+from members m join memberships ms using (family_id)
+where not m.is_test
+  and ms.activation_date <= date '{D_2083_08_01}' and ms.expiry_date >= date '{D_2083_08_01}'
+"""
+
+[[question]]
+id = "q8"
+kind = "money"
+rules = ["R8", "test"]
+question_en = "How much was overpaid, in rupees, on approved ambulance claims for ultra-poor families?"
+question_ne = "अति गरिब परिवारका स्वीकृत एम्बुलेन्स दाबीमा कति रुपैयाँ बढी भुक्तानी भयो?"
+gold_sql = """
+select round(sum(c.approved_amount - least(c.approved_amount, 2000)), 2)
+from claims c join encounters e using (encounter_id) join members m using (member_id)
+     join families f on f.family_id = m.family_id
+where not m.is_test and c.status = 'approved' and e.visit_type = 'AMBULANCE'
+  and f.subsidy_category = 'ultra_poor'
+"""

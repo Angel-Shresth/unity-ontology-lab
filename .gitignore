@@ -1,0 +1,5 @@
+*.key
+.env
+platforms/*/ext/
+.venv/
+__pycache__/

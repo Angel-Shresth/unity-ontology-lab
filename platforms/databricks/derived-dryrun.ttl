@@ -1,0 +1,276 @@
+# Derived by uc-knowledge-derive-ontology from Unity Catalog metadata.
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix uc:   <https://unitycatalog.io/ns/knowledge#> .
+
+<https://catalog.derived.example/uc/tables/hi.hospital.claims> a uc:Table ;
+  uc:fullName "hi.hospital.claims" .
+
+<https://ontology.derived.example/hi/hospital/claims> a owl:Class ;
+  rdfs:label "Claim" ;
+  skos:definition "Insurance claims" ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.claims> .
+
+<https://catalog.derived.example/uc/tables/hi.hospital.encounters> a uc:Table ;
+  uc:fullName "hi.hospital.encounters" .
+
+<https://ontology.derived.example/hi/hospital/encounters> a owl:Class ;
+  rdfs:label "Encounter" ;
+  skos:definition "Hospital visits" ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.encounters> .
+
+<https://catalog.derived.example/uc/tables/hi.hospital.families> a uc:Table ;
+  uc:fullName "hi.hospital.families" .
+
+<https://ontology.derived.example/hi/hospital/families> a owl:Class ;
+  rdfs:label "Family" ;
+  skos:definition "Insured families" ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.families> .
+
+<https://catalog.derived.example/uc/tables/hi.hospital.members> a uc:Table ;
+  uc:fullName "hi.hospital.members" .
+
+<https://ontology.derived.example/hi/hospital/members> a owl:Class ;
+  rdfs:label "Member" ;
+  skos:definition "Insured members" ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.members> .
+
+<https://catalog.derived.example/uc/tables/hi.hospital.memberships> a uc:Table ;
+  uc:fullName "hi.hospital.memberships" .
+
+<https://ontology.derived.example/hi/hospital/memberships> a owl:Class ;
+  rdfs:label "Membership" ;
+  skos:definition "Insurance membership years" ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.memberships> .
+
+<https://ontology.derived.example/hi/hospital/claims/claimed_amount> a owl:DatatypeProperty ;
+  rdfs:label "Claimed Amount" ;
+  skos:definition "Claimed amount" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/claims> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.claims> ;
+  uc:mapsToColumn "claimed_amount" .
+
+<https://ontology.derived.example/hi/hospital/claims/approved_amount> a owl:DatatypeProperty ;
+  rdfs:label "Approved Amount" ;
+  skos:definition "Approved amount" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/claims> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.claims> ;
+  uc:mapsToColumn "approved_amount" .
+
+<https://ontology.derived.example/hi/hospital/claims/status> a owl:DatatypeProperty ;
+  rdfs:label "Status" ;
+  skos:definition "Claim status" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/claims> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.claims> ;
+  uc:mapsToColumn "status" .
+
+<https://ontology.derived.example/hi/hospital/claims/evaluated_date> a owl:DatatypeProperty ;
+  rdfs:label "Evaluated Date" ;
+  skos:definition "Evaluation date" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/claims> ;
+  rdfs:range xsd:date ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.claims> ;
+  uc:mapsToColumn "evaluated_date" .
+
+<https://ontology.derived.example/hi/hospital/claims/paid_date> a owl:DatatypeProperty ;
+  rdfs:label "Paid Date" ;
+  skos:definition "Payment date" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/claims> ;
+  rdfs:range xsd:date ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.claims> ;
+  uc:mapsToColumn "paid_date" .
+
+<https://ontology.derived.example/hi/hospital/encounters/encounter_date_bs> a owl:DatatypeProperty ;
+  rdfs:label "Encounter Date Bs" ;
+  skos:definition "Visit date" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.encounters> ;
+  uc:mapsToColumn "encounter_date_bs" .
+
+<https://ontology.derived.example/hi/hospital/encounters/visit_type> a owl:DatatypeProperty ;
+  rdfs:label "Visit Type" ;
+  skos:definition "Visit type" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.encounters> ;
+  uc:mapsToColumn "visit_type" .
+
+<https://ontology.derived.example/hi/hospital/encounters/is_emergency> a owl:DatatypeProperty ;
+  rdfs:label "Is Emergency" ;
+  skos:definition "Emergency flag" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range xsd:boolean ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.encounters> ;
+  uc:mapsToColumn "is_emergency" .
+
+<https://ontology.derived.example/hi/hospital/encounters/entry_route> a owl:DatatypeProperty ;
+  rdfs:label "Entry Route" ;
+  skos:definition "How the patient came" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.encounters> ;
+  uc:mapsToColumn "entry_route" .
+
+<https://ontology.derived.example/hi/hospital/encounters/referral_slip_no> a owl:DatatypeProperty ;
+  rdfs:label "Referral Slip No" ;
+  skos:definition "Referral slip number" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.encounters> ;
+  uc:mapsToColumn "referral_slip_no" .
+
+<https://ontology.derived.example/hi/hospital/families/district> a owl:DatatypeProperty ;
+  rdfs:label "District" ;
+  skos:definition "District" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/families> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.families> ;
+  uc:mapsToColumn "district" .
+
+<https://ontology.derived.example/hi/hospital/families/district_ne> a owl:DatatypeProperty ;
+  rdfs:label "District Ne" ;
+  skos:definition "District (Nepali)" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/families> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.families> ;
+  uc:mapsToColumn "district_ne" .
+
+<https://ontology.derived.example/hi/hospital/families/province> a owl:DatatypeProperty ;
+  rdfs:label "Province" ;
+  skos:definition "Province" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/families> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.families> ;
+  uc:mapsToColumn "province" .
+
+<https://ontology.derived.example/hi/hospital/families/family_size> a owl:DatatypeProperty ;
+  rdfs:label "Family Size" ;
+  skos:definition "Members in family" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/families> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.families> ;
+  uc:mapsToColumn "family_size" .
+
+<https://ontology.derived.example/hi/hospital/families/subsidy_category> a owl:DatatypeProperty ;
+  rdfs:label "Subsidy Category" ;
+  skos:definition "Subsidy category" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/families> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.families> ;
+  uc:mapsToColumn "subsidy_category" .
+
+<https://ontology.derived.example/hi/hospital/members/name_ne> a owl:DatatypeProperty ;
+  rdfs:label "Name Ne" ;
+  skos:definition "Name (Nepali)" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/members> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.members> ;
+  uc:mapsToColumn "name_ne" .
+
+<https://ontology.derived.example/hi/hospital/members/name_en> a owl:DatatypeProperty ;
+  rdfs:label "Name En" ;
+  skos:definition "Name" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/members> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.members> ;
+  uc:mapsToColumn "name_en" .
+
+<https://ontology.derived.example/hi/hospital/members/sex> a owl:DatatypeProperty ;
+  rdfs:label "Sex" ;
+  skos:definition "Sex" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/members> ;
+  rdfs:range xsd:string ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.members> ;
+  uc:mapsToColumn "sex" .
+
+<https://ontology.derived.example/hi/hospital/members/birth_year_ad> a owl:DatatypeProperty ;
+  rdfs:label "Birth Year Ad" ;
+  skos:definition "Birth year" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/members> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.members> ;
+  uc:mapsToColumn "birth_year_ad" .
+
+<https://ontology.derived.example/hi/hospital/members/is_test> a owl:DatatypeProperty ;
+  rdfs:label "Is Test" ;
+  skos:definition "Test record flag" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/members> ;
+  rdfs:range xsd:boolean ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.members> ;
+  uc:mapsToColumn "is_test" .
+
+<https://ontology.derived.example/hi/hospital/memberships/membership_year_no> a owl:DatatypeProperty ;
+  rdfs:label "Membership Year No" ;
+  skos:definition "Membership year number" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/memberships> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.memberships> ;
+  uc:mapsToColumn "membership_year_no" .
+
+<https://ontology.derived.example/hi/hospital/memberships/activation_date> a owl:DatatypeProperty ;
+  rdfs:label "Activation Date" ;
+  skos:definition "Activation date" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/memberships> ;
+  rdfs:range xsd:date ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.memberships> ;
+  uc:mapsToColumn "activation_date" .
+
+<https://ontology.derived.example/hi/hospital/memberships/expiry_date> a owl:DatatypeProperty ;
+  rdfs:label "Expiry Date" ;
+  skos:definition "Expiry date" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/memberships> ;
+  rdfs:range xsd:date ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.memberships> ;
+  uc:mapsToColumn "expiry_date" .
+
+<https://ontology.derived.example/hi/hospital/memberships/renewal_applied_date> a owl:DatatypeProperty ;
+  rdfs:label "Renewal Applied Date" ;
+  skos:definition "Renewal application date" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/memberships> ;
+  rdfs:range xsd:date ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.memberships> ;
+  uc:mapsToColumn "renewal_applied_date" .
+
+<https://ontology.derived.example/hi/hospital/memberships/contribution_amount> a owl:DatatypeProperty ;
+  rdfs:label "Contribution Amount" ;
+  skos:definition "Contribution" ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/memberships> ;
+  rdfs:range xsd:integer ;
+  uc:mapsTo <https://catalog.derived.example/uc/tables/hi.hospital.memberships> ;
+  uc:mapsToColumn "contribution_amount" .
+
+<https://ontology.derived.example/hi/hospital/claims/ref/encounter_id> a owl:ObjectProperty, owl:FunctionalProperty ;
+  rdfs:label "Claim to Encounter" ;
+  skos:definition "Claim references Encounter through hi.hospital.claims.encounter_id." ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/claims> ;
+  rdfs:range <https://ontology.derived.example/hi/hospital/encounters> .
+
+<https://ontology.derived.example/hi/hospital/encounters/ref/member_id> a owl:ObjectProperty, owl:FunctionalProperty ;
+  rdfs:label "Encounter to Member" ;
+  skos:definition "Encounter references Member through hi.hospital.encounters.member_id." ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range <https://ontology.derived.example/hi/hospital/members> .
+
+<https://ontology.derived.example/hi/hospital/encounters/ref/membership_id> a owl:ObjectProperty, owl:FunctionalProperty ;
+  rdfs:label "Encounter to Membership" ;
+  skos:definition "Encounter references Membership through hi.hospital.encounters.membership_id." ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/encounters> ;
+  rdfs:range <https://ontology.derived.example/hi/hospital/memberships> .
+
+<https://ontology.derived.example/hi/hospital/members/ref/family_id> a owl:ObjectProperty, owl:FunctionalProperty ;
+  rdfs:label "Member to Family" ;
+  skos:definition "Member references Family through hi.hospital.members.family_id." ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/members> ;
+  rdfs:range <https://ontology.derived.example/hi/hospital/families> .
+
+<https://ontology.derived.example/hi/hospital/memberships/ref/family_id> a owl:ObjectProperty, owl:FunctionalProperty ;
+  rdfs:label "Membership to Family" ;
+  skos:definition "Membership references Family through hi.hospital.memberships.family_id." ;
+  rdfs:domain <https://ontology.derived.example/hi/hospital/memberships> ;
+  rdfs:range <https://ontology.derived.example/hi/hospital/families> .

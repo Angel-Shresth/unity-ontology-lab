@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "arm": "docs",
+    "tool_arm": "docs",
+    "lang": "en",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1643",
+    "correct_runs": 0,
+    "total_runs": 1,
+    "questions_majority_correct": 0
+  },
+  "records": [
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "en",
+      "arm": "docs",
+      "qv": 2,
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": null,
+      "sql": null,
+      "correct": false,
+      "seconds": 13.2,
+      "exit": 1,
+      "text": "You've hit your 5-hour limit · resets 6:50pm (Asia/Tokyo)",
+      "turns": 9,
+      "cost_usd": 0.062218600000000006,
+      "is_error": true,
+      "input_tokens": 35720,
+      "output_tokens": 1270
+    }
+  ]
+}

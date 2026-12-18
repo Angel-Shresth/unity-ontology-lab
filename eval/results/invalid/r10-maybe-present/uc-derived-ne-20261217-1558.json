@@ -1,0 +1,200 @@
+{
+  "summary": {
+    "arm": "uc-derived",
+    "tool_arm": "uc",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1558",
+    "correct_runs": 3,
+    "total_runs": 8,
+    "questions_majority_correct": 3
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 976191900.0,
+      "sql": "select sum(c.approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'",
+      "correct": false,
+      "seconds": 17.0,
+      "exit": 0,
+      "text": "आर्थिक वर्ष २०८२/८३ (२०८२-०४-०१ देखि २०८३-०३-३२ सम्म) मा उपचार भएका स्वीकृत (`approved`) दाबीको जम्मा रकम रु. 976,191,900 हो।\n\n- उपचारको मिति `encounters.encounter_date_bs` बाट लिइएको छ।\n- आर्थिक वर्ष साउन १ (चौथो महिना) बाट सुरु हुन्छ।\n- ontology मा \"स्वीकृत दाबी\" वा आर्थिक वर्षको परिभाषा भेटिएन। त्यसैले `status = 'approved'` को योगफल `approved_amount` लिएँ, र आर्थिक वर्षको सीमा नेपालको सामान्य नियमअनुसार राखेँ।\n\nANSWER: {\"answer\": 976191900.00, \"sql\": \"select sum(c.approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01'\"}",
+      "turns": 13,
+      "cost_usd": 0.06114990000000001,
+      "is_error": false,
+      "input_tokens": 61097,
+      "output_tokens": 1521
+    },
+    {
+      "id": "q2",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R7",
+        "R9",
+        "test"
+      ],
+      "gold": 208,
+      "answer": 208.0,
+      "sql": "select count(*) from hi.hospital.claims c join hi.hospital.encounters e using (encounter_id) where e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01' and c.paid_date is not null and datediff('day', c.evaluated_date, c.paid_date) > 15",
+      "correct": true,
+      "seconds": 38.8,
+      "exit": 0,
+      "text": "२०८२/८३ मा उपचार भएका **२०८** दाबीको भुक्तानी ढिलो भयो।\n\nontology मा \"ढिलो भुक्तानी\" को परिभाषा भेटिएन, त्यसैले मैले यी मान्यता लिएँ:\n- **ढिलो:** मूल्यांकन मिति (`evaluated_date`) देखि भुक्तानी मिति (`paid_date`) सम्म १५ दिनभन्दा बढी लागेको। भुक्तानी भएका दाबीमा ढिलाइ प्रायः २–१५ दिन छ र १६ दिनपछि एकाएक घटेर छुट्टै समूह देखिन्छ। सीमा त्यहीँबाट लिएँ।\n- **आर्थिक वर्ष:** साउन १ (२०८२-०४-०१) देखि असार मसान्तसम्म। उपचारको मिति encounter को `encounter_date_bs` बाट लिएँ।\n- **छुटेका दाबी:** भुक्तानी नभएका (pending वा rejected) दाबी गनिएका छैनन्।\n\n१५ दिनको सीमा फरक छ भने भन्नुहोस्, म फेरि चलाउँछु।\n\nANSWER: {\"answer\": 208, \"sql\": \"select count(*) from hi.hospital.claims c join hi.hospital.encounters e using (encounter_id) where e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs < '2083-04-01' and c.paid_date is not null and datediff('day', c.evaluated_date, c.paid_date) > 15\"}",
+      "turns": 24,
+      "cost_usd": 0.08183819999999999,
+      "is_error": false,
+      "input_tokens": 108600,
+      "output_tokens": 2765
+    },
+    {
+      "id": "q3",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R5",
+        "test"
+      ],
+      "gold": 91,
+      "answer": 91.0,
+      "sql": "select count(*) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where e.entry_route='direct' and not e.is_emergency and c.status='approved'",
+      "correct": true,
+      "seconds": 22.2,
+      "exit": 0,
+      "text": "प्रेषण नियम उल्लङ्घन गरेका स्वीकृत दाबी: **91**।\n\nontology मा \"प्रेषण नियम उल्लङ्घन\" को परिभाषा भेटिएन। त्यसैले मैले यो अनुमान लिएँ: उल्लङ्घन भनेको `entry_route = 'direct'` र आकस्मिक (`is_emergency`) नभएको भेट हो। यस्तो भेटमा पहिलो सेवा बिन्दु वा रेफरल प्रयोग भएन। स्वीकृत भनेको `status = 'approved'`। परिभाषा फरक भए संख्या फरक पर्छ।\n\nANSWER: {\"answer\": 91, \"sql\": \"select count(*) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where e.entry_route='direct' and not e.is_emergency and c.status='approved'\"}",
+      "turns": 19,
+      "cost_usd": 0.0647522,
+      "is_error": false,
+      "input_tokens": 89525,
+      "output_tokens": 1900
+    },
+    {
+      "id": "q4",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R1",
+        "R6",
+        "R10",
+        "test"
+      ],
+      "gold": 37,
+      "answer": 348.0,
+      "sql": "WITH t AS (SELECT m.family_id, m.membership_id, f.family_size, sum(c.approved_amount) tot FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.memberships m ON m.membership_id=e.membership_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE c.status='approved' GROUP BY ALL) SELECT count(DISTINCT family_id) FROM t WHERE tot>100000",
+      "correct": false,
+      "seconds": 28.3,
+      "exit": 0,
+      "text": "सीमाको आधिकारिक परिभाषा ontology मा भेटिएन। त्यसैले मैले नेपालको सामान्य नियम मानेँ: प्रति परिवार प्रति बीमा वर्ष रु. 100,000। यो मान्यता मेरो हो, डाटाबाट आएको होइन।\n\nगणना यसरी गरेँ: `approved` स्थितिका दाबीको `approved_amount` लाई `membership_id` अनुसार जोडेँ। जोडफल रु. 100,000 भन्दा बढी भएको कम्तीमा एक बीमा वर्ष भएका परिवार गनेँ।\n\nनतिजा: **348 परिवार**। 5 भन्दा बढी सदस्य भएका परिवारलाई प्रति थप सदस्य रु. 20,000 थपेर हेर्दा 347 आउँछ।\n\nANSWER: {\"answer\": 348, \"sql\": \"WITH t AS (SELECT m.family_id, m.membership_id, f.family_size, sum(c.approved_amount) tot FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.memberships m ON m.membership_id=e.membership_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE c.status='approved' GROUP BY ALL) SELECT count(DISTINCT family_id) FROM t WHERE tot>100000\"}",
+      "turns": 24,
+      "cost_usd": 0.08984840000000001,
+      "is_error": false,
+      "input_tokens": 128075,
+      "output_tokens": 2883
+    },
+    {
+      "id": "q5",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R2",
+        "R3",
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 404250.0,
+      "answer": 451500.0,
+      "sql": "SELECT count(*) n, sum(contribution_amount)/100.0 AS gov_rs FROM hi.hospital.memberships m JOIN hi.hospital.families f USING(family_id) WHERE m.activation_date BETWEEN DATE '2025-07-17' AND DATE '2026-07-16' AND f.subsidy_category <> 'general'",
+      "correct": false,
+      "seconds": 45.3,
+      "exit": 0,
+      "text": "सरकारले तिरेको रकम **रु. ४,५१,५००.००** हो। यो अनुमानमा आधारित छ, किनकि ontology मा सरकारको हिस्साको परिभाषा भेटिएन।\n\nमैले यी मान्यता लिएँ:\n- **आर्थिक वर्ष:** २०८२/८३ लाई २०२५-०७-१७ देखि २०२६-०७-१६ सम्म मानेँ। सक्रिय भएको भनेको `activation_date` यही अवधिमा परेको।\n- **सरकारी हिस्सा:** `general` बाहेक अन्य पाँचै उपसमूहको (`ultra_poor`, `senior_70`, `severe_disability`, `hiv_leprosy_mdrtb`, `fchv`) पूरै योगदान सरकारले तिर्छ भनी मानेँ। यो नेपालको बीमा नीतिबाट लिइएको हो। यो ontology वा डेटामा लेखिएको छैन। यो अवधिमा यस्ता ११১ सदस्यताहरू छन्।\n- **एकाइ:** `contribution_amount` पैसामा छ भनी मानेँ, त्यसैले १०० ले भाग गरेँ। मान ३५०००० देखि ६३०००० सम्म छन्, जुन रु. ३,५०० देखि ६,३०० बराबर हुन्छ। यो पनि कुनै पानामा लेखिएको छैन।\n\nयी मान्यता गलत भए जवाफ फेरिन्छ। सरकारी हिस्साको सही नियम पुष्टि गर्नुहोस्।\n\nANSWER: {\"answer\": 451500.00, \"sql\": \"SELECT count(*) n, sum(contribution_amount)/100.0 AS gov_rs FROM hi.hospital.memberships m JOIN hi.hospital.families f USING(family_id) WHERE m.activation_date BETWEEN DATE '2025-07-17' AND DATE '2026-07-16' AND f.subsidy_category <> 'general'\"}",
+      "turns": 21,
+      "cost_usd": 0.09047,
+      "is_error": false,
+      "input_tokens": 110447,
+      "output_tokens": 3146
+    },
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": null,
+      "sql": null,
+      "correct": false,
+      "seconds": 27.8,
+      "exit": 0,
+      "text": "ontology मा १०% योगदान छुट नियम परिभाषित छैन। म संख्या बनाउँदिनँ।\n\nभेटिएको कुरा:\n- `memberships` तालिकामा `membership_year_no`, `activation_date`, `expiry_date`, `renewal_applied_date`, `contribution_amount` छन्।\n- कुनै पेजले \"पूरा भएको बीमा वर्ष\" वा छुटको सर्त (जस्तै म्याद सकिनु अगाडि कति दिनभित्र नवीकरण) बताउँदैन।\n- कुल ८२९ membership छन्। ५३४ को `expiry_date` 2026-11-30 सम्म सकिएको छ। ६६४ मा `renewal_applied_date` छ।\n\nसम्भावित अर्थ हुन्छन्, तर कुनै पनि पुष्टि भएको छैन:\n- म्याद सकिनु अगाडि नवीकरण आवेदन दिएको।\n- म्याद सकिनु भन्दा कम्तीमा N दिन अगाडि आवेदन दिएको। उदाहरणका लागि ३० दिन मान्दा ३८२ आउँछ, तर यो मेरो अनुमान हो।\n\nछुटको सटीक सर्त (दिन सीमा र \"पूरा भएको वर्ष\" को परिभाषा) पठाउनुहोस्। त्यसपछि म तुरुन्त गणना गर्छु।\n\nANSWER: {\"answer\": null, \"sql\": \"select count(*) from hi.hospital.memberships -- discount rule undefined in ontology; no final query run\"}",
+      "turns": 17,
+      "cost_usd": 0.0681883,
+      "is_error": false,
+      "input_tokens": 88965,
+      "output_tokens": 2156
+    },
+    {
+      "id": "q7",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R6",
+        "R9-calendar",
+        "test"
+      ],
+      "gold": 1485,
+      "answer": 1485.0,
+      "sql": "SELECT count(DISTINCT m.member_id) FROM hi.hospital.members m JOIN hi.hospital.memberships s ON s.family_id=m.family_id WHERE COALESCE(m.is_test,false)=false AND DATE '2026-11-17' BETWEEN s.activation_date AND s.expiry_date",
+      "correct": true,
+      "seconds": 18.0,
+      "exit": 0,
+      "text": "२०८३ मंसिर १ = २०२६-११-१७ AD (आज २०८३-०८-१४ = २०२६-११-३० बाट गणना)। सक्रिय सदस्यता भएका परिवारका सदस्य गनियो, जहाँ `activation_date <= २०२६-११-१७ <= expiry_date`। `is_test` सदस्य हटाइयो।\n\nontology मा \"सक्रिय सदस्य\" को स्पष्ट परिभाषा भेटिएन। त्यसैले मितिले ढाकेको सदस्यता भएको परिवारका सदस्यलाई सक्रिय मानियो।\n\nनतिजा: १४८५ बीमित सदस्य सक्रिय थिए।\n\nANSWER: {\"answer\": 1485, \"sql\": \"SELECT count(DISTINCT m.member_id) FROM hi.hospital.members m JOIN hi.hospital.memberships s ON s.family_id=m.family_id WHERE COALESCE(m.is_test,false)=false AND DATE '2026-11-17' BETWEEN s.activation_date AND s.expiry_date\"}",
+      "turns": 13,
+      "cost_usd": 0.058220600000000004,
+      "is_error": false,
+      "input_tokens": 75400,
+      "output_tokens": 1594
+    },
+    {
+      "id": "q8",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R8",
+        "R10",
+        "test"
+      ],
+      "gold": 7752.0,
+      "answer": 0.0,
+      "sql": "SELECT sum(greatest(c.approved_amount-c.claimed_amount,0)) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE c.status='approved' AND e.visit_type='AMBULANCE' AND f.subsidy_category='ultra_poor'",
+      "correct": false,
+      "seconds": 24.8,
+      "exit": 0,
+      "text": "अति गरिब परिवारका ८ वटा स्वीकृत एम्बुलेन्स दाबी भेटिए। सबैमा `approved_amount` र `claimed_amount` बराबर छ, दुवैको जोड रु. २,२५०,९००। त्यसैले दाबी गरिएभन्दा बढी भुक्तानी भएको रकम रु. ०.०० हो।\n\nontology मा \"बढी भुक्तानी\" को परिभाषा भेटिएन। मैले यसलाई `approved_amount` ले `claimed_amount` भन्दा बढी भएको अंश मानेको छु। अर्को अर्थ (जस्तै एम्बुलेन्स शुल्कको तोकिएको सीमाभन्दा बढी) भए त्यो सीमा कुन तालिकामा छ, मलाई भन्नुहोस्।\n\nANSWER: {\"answer\": 0.00, \"sql\": \"SELECT sum(greatest(c.approved_amount-c.claimed_amount,0)) FROM hi.hospital.claims c JOIN hi.hospital.encounters e USING(encounter_id) JOIN hi.hospital.members m ON m.member_id=e.member_id JOIN hi.hospital.families f ON f.family_id=m.family_id WHERE c.status='approved' AND e.visit_type='AMBULANCE' AND f.subsidy_category='ultra_poor'\"}",
+      "turns": 19,
+      "cost_usd": 0.0759217,
+      "is_error": false,
+      "input_tokens": 94227,
+      "output_tokens": 2546
+    }
+  ]
+}

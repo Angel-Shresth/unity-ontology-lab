@@ -1,0 +1,39 @@
+{
+  "admin search 'escalation'": [
+    "snippet: Member record escalation contact",
+    "snippet: Claim payment escalation (external wiki copy)",
+    "snippet: Claim payment escalation"
+  ],
+  "admin search 'dispute'": [
+    "page: Claim dispute window (draft) [DRAFT]"
+  ],
+  "admin search 'evaluation'": [
+    "page: Claims paid within 15 days of evaluation (R7) [PUBLISHED]",
+    "snippet: Claim payment escalation (external wiki copy)",
+    "snippet: Claim payment escalation"
+  ],
+  "analyst search 'escalation'": [
+    "snippet: Member record escalation contact",
+    "snippet: Claim payment escalation (external wiki copy)"
+  ],
+  "analyst search 'dispute'": [],
+  "analyst search 'evaluation'": [
+    "page: Claims paid within 15 days of evaluation (R7) [PUBLISHED]",
+    "snippet: Claim payment escalation (external wiki copy)"
+  ],
+  "admin get R7 page": {
+    "state": "PUBLISHED",
+    "asset_links": [
+      {
+        "category": "RELATED_ASSETS",
+        "asset_type": "ASSET_TYPE_UC_TABLE",
+        "asset_id": "hi.hospital.claims",
+        "asset_scope_id": "9dd60048-430b-4d40-bee1-35a9c53731ed"
+      }
+    ]
+  },
+  "analyst get R7 page": {
+    "state": "PUBLISHED",
+    "asset_links": []
+  }
+}

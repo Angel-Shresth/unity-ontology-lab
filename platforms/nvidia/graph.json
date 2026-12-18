@@ -1,0 +1,115 @@
+{
+ "title": "NVIDIA auto-ontology (auto-generated): 5 terms, 3 joins, 0 SQL attributes",
+ "nodes": [
+  {
+   "id": "term:693f568e-1f12-40d3-b68a-182241cf9d97",
+   "label": "Encounter",
+   "type": "concept",
+   "detail": "A patient encounter record in the healthcare system."
+  },
+  {
+   "id": "term:1d2742aa-0ed5-4291-b4b8-3699dbb24dd3",
+   "label": "Family",
+   "type": "concept",
+   "detail": "A household unit with demographic and subsidy information."
+  },
+  {
+   "id": "term:f0f3b139-8599-4215-88d4-390f7d9afb28",
+   "label": "Insurance Claim",
+   "type": "concept",
+   "detail": "A request for payment of services rendered under an insurance policy."
+  },
+  {
+   "id": "term:3c4ae1f3-0755-40ca-9aa6-e26465dfb9cb",
+   "label": "Member",
+   "type": "concept",
+   "detail": ""
+  },
+  {
+   "id": "term:d4072fbf-ee33-4ffe-9bea-50a231b66500",
+   "label": "Membership",
+   "type": "concept",
+   "detail": "A membership record representing a member's participation in a family unit for a specific year."
+  },
+  {
+   "id": "t:encounters",
+   "label": "encounters",
+   "type": "table",
+   "detail": "hospital.encounters"
+  },
+  {
+   "id": "t:families",
+   "label": "families",
+   "type": "table",
+   "detail": "hospital.families"
+  },
+  {
+   "id": "t:claims",
+   "label": "claims",
+   "type": "table",
+   "detail": "hospital.claims"
+  },
+  {
+   "id": "t:members",
+   "label": "members",
+   "type": "table",
+   "detail": "hospital.members"
+  },
+  {
+   "id": "t:memberships",
+   "label": "memberships",
+   "type": "table",
+   "detail": "hospital.memberships"
+  }
+ ],
+ "edges": [
+  {
+   "source": "term:693f568e-1f12-40d3-b68a-182241cf9d97",
+   "target": "t:encounters",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "term:1d2742aa-0ed5-4291-b4b8-3699dbb24dd3",
+   "target": "t:families",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "term:f0f3b139-8599-4215-88d4-390f7d9afb28",
+   "target": "t:claims",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "term:3c4ae1f3-0755-40ca-9aa6-e26465dfb9cb",
+   "target": "t:members",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "term:d4072fbf-ee33-4ffe-9bea-50a231b66500",
+   "target": "t:memberships",
+   "label": "maps to",
+   "type": "maps_to"
+  },
+  {
+   "source": "t:claims",
+   "target": "t:encounters",
+   "label": "encounter_id",
+   "type": "join"
+  },
+  {
+   "source": "t:encounters",
+   "target": "t:members",
+   "label": "member_id",
+   "type": "join"
+  },
+  {
+   "source": "t:encounters",
+   "target": "t:memberships",
+   "label": "membership_id",
+   "type": "join"
+  }
+ ]
+}

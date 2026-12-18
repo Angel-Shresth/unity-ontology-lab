@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "arm": "docs",
+    "tool_arm": "docs",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1642",
+    "correct_runs": 1,
+    "total_runs": 1,
+    "questions_majority_correct": 1
+  },
+  "records": [
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "ne",
+      "arm": "docs",
+      "qv": 2,
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": 74.0,
+      "sql": "SELECT count(*) FROM hi.hospital.memberships ms WHERE ms.expiry_date <= DATE '2026-11-30' AND ms.renewal_applied_date <= ms.expiry_date - 30 AND ms.family_id NOT IN (SELECT family_id FROM hi.hospital.members WHERE is_test) AND NOT EXISTS (SELECT 1 FROM hi.hospital.encounters e JOIN hi.hospital.claims c ON c.encounter_id=e.encounter_id WHERE e.membership_id=ms.membership_id AND c.status='approved' AND c.approved_amount>0)",
+      "correct": true,
+      "seconds": 18.0,
+      "exit": 0,
+      "text": "74 बीमा वर्षले १०% छुट पाउने भए।\n\nमैले यी सर्त लगाएँ:\n- म्याद २०८३-०८-१४ (2026-11-30) वा सोभन्दा अघि सकिएको।\n- नवीकरण निवेदन म्याद सकिनुभन्दा कम्तीमा ३० दिन अघि परेको।\n- त्यो बीमा वर्षमा कुनै स्वीकृत (approved) दाबी नभएको। अस्वीकृत (rejected) र बाँकी (pending) दाबीलाई खर्च मानिएन, किनकि तिनमा रकम भुक्तानी भएको छैन।\n- `is_test` सदस्य भएका परिवार हटाइएका छन्।\n\nANSWER: {\"answer\": 74, \"sql\": \"SELECT count(*) FROM hi.hospital.memberships ms WHERE ms.expiry_date <= DATE '2026-11-30' AND ms.renewal_applied_date <= ms.expiry_date - 30 AND ms.family_id NOT IN (SELECT family_id FROM hi.hospital.members WHERE is_test) AND NOT EXISTS (SELECT 1 FROM hi.hospital.encounters e JOIN hi.hospital.claims c ON c.encounter_id=e.encounter_id WHERE e.membership_id=ms.membership_id AND c.status='approved' AND c.approved_amount>0)\"}",
+      "turns": 8,
+      "cost_usd": 0.0672373,
+      "is_error": false,
+      "input_tokens": 48215,
+      "output_tokens": 1596
+    }
+  ]
+}

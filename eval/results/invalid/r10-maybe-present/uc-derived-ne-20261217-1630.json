@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "arm": "uc-derived",
+    "tool_arm": "uc",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1630",
+    "correct_runs": 0,
+    "total_runs": 1,
+    "questions_majority_correct": 0
+  },
+  "records": [
+    {
+      "id": "q1",
+      "run": 1,
+      "lang": "ne",
+      "arm": "uc-derived",
+      "rules": [
+        "R9",
+        "R10",
+        "test"
+      ],
+      "gold": 9697048.0,
+      "answer": 976191900.0,
+      "sql": "select sum(approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs <= '2083-03-32'",
+      "correct": false,
+      "seconds": 22.7,
+      "exit": 0,
+      "text": "आर्थिक वर्ष २०८२/८३ (२०८२-०४-०१ देखि २०८३-०३-३२ सम्म) का उपचारको स्वीकृत दाबी रकम जम्मा रु. 976,191,900 हो।\n\n- **गणना:** उपचारको मिति `encounters.encounter_date_bs` बाट लिइएको छ। `status = 'approved'` भएका दाबीको `approved_amount` जोडिएको छ।\n- **परिभाषा:** ontology मा \"स्वीकृत दाबी\" वा आर्थिक वर्षको परिभाषा भेटिएन। त्यसैले नेपालको आर्थिक वर्ष (साउन १ देखि असार मसान्त) र दाबीको `approved` स्थिति आफैँ मानेको हुँ।\n\nANSWER: {\"answer\": 976191900.00, \"sql\": \"select sum(approved_amount) from hi.hospital.claims c join hi.hospital.encounters e using(encounter_id) where c.status='approved' and e.encounter_date_bs >= '2082-04-01' and e.encounter_date_bs <= '2083-03-32'\"}",
+      "turns": 12,
+      "cost_usd": 0.0621236,
+      "is_error": false,
+      "input_tokens": 61096,
+      "output_tokens": 1602
+    }
+  ]
+}

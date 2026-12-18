@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "arm": "baseline",
+    "tool_arm": "baseline",
+    "lang": "ne",
+    "model": "sonnet",
+    "runs": 1,
+    "when": "20261217-1642",
+    "correct_runs": 0,
+    "total_runs": 1,
+    "questions_majority_correct": 0
+  },
+  "records": [
+    {
+      "id": "q6",
+      "run": 1,
+      "lang": "ne",
+      "arm": "baseline",
+      "qv": 2,
+      "rules": [
+        "R4",
+        "test"
+      ],
+      "gold": 74,
+      "answer": 432.0,
+      "sql": "select count(*) from hi.hospital.memberships where expiry_date<=DATE '2026-11-30' and renewal_applied_date is not null and renewal_applied_date<=expiry_date",
+      "correct": false,
+      "seconds": 14.5,
+      "exit": 0,
+      "text": "२०८३ मंसिर १४ (२०२६-११-३०) सम्म सकिएका बीमा वर्ष ५३४ छन्। तीमध्ये ४३२ ले म्याद सकिनुअघि नवीकरण आवेदन दिएका छन्, त्यसैले १०% योगदान छुट पाउँछन्।\n\nडेटामा १०% छुटको नियम छैन। मैले नेपालको बीमा कार्यक्रमको नियम मानेको छु: म्याद सकिनुअघि नवीकरण गरे छुट पाइन्छ। सबै आवेदन म्याद सकिनुभन्दा १ देखि ६० दिन अघि परेका छन्। यसरी `renewal_applied_date` खाली नभएका वर्ष गन्दा ४३२ आउँछ। बाँकी १०२ वर्षमा नवीकरण आवेदन नै छैन।\n\nANSWER: {\"answer\": 432, \"sql\": \"select count(*) from hi.hospital.memberships where expiry_date<=DATE '2026-11-30' and renewal_applied_date is not null and renewal_applied_date<=expiry_date\"}",
+      "turns": 5,
+      "cost_usd": 0.058003400000000004,
+      "is_error": false,
+      "input_tokens": 37725,
+      "output_tokens": 1381
+    }
+  ]
+}
